@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap">
+<title>Hack Lab: এথিক্যাল হ্যাকিং শিখুন</title>
+<style>
+:root{--bg:#090f22;--text:#edf2ff;--mute:#a3b0cc;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.17);--shine:rgba(255,255,255,.3);--ac:#67e8f9;--blur:22px;color-scheme:dark}
+.light{--bg:#e8eefc;--text:#152038;--mute:#4d5b78;--card:rgba(255,255,255,.55);--line:rgba(255,255,255,.95);--shine:#fff;--ac:#0e7490;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font,"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif);line-height:1.6;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 12%,rgba(99,102,241,.55),transparent 38%),radial-gradient(circle at 92% 30%,rgba(34,211,238,.38),transparent 40%),radial-gradient(circle at 35% 88%,rgba(236,72,153,.32),transparent 42%)}
+main{max-width:880px;margin:auto;padding:12px}
+.glass{background:linear-gradient(145deg,var(--shine),transparent 25%),var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:inset 0 1px 1px var(--shine),0 16px 40px rgba(2,6,23,.28);backdrop-filter:blur(var(--blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--blur)) saturate(180%)}
+header{position:sticky;top:8px;z-index:3;padding:10px 12px}
+.row{display:flex;gap:8px;align-items:center}h1{font-size:1.3rem;margin:0;flex:1}h2{font-size:1.05rem;margin:0 0 8px}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px}
+button{cursor:pointer;transition:.2s}button:active{transform:scale(.93)}option{color:#000}
+#q{width:100%;margin:8px 0}
+#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#tabs button{white-space:nowrap}
+.on{background:var(--ac)!important;color:var(--bg)!important;font-weight:700}
+section{margin-top:14px;padding:14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;cursor:pointer}
+.sc p{margin:6px 0 0}.sc .star{float:right;border:0;background:none;padding:0 4px;font-size:1.2rem}
+.mute{color:var(--mute);font-size:.9rem}
+dialog{color:var(--text);width:min(92vw,370px);background-color:var(--bg)}dialog label{display:flex;justify-content:space-between;align-items:center;margin:12px 0;gap:10px}
+.calm *,.calm body::before{animation:none!important;transition:none!important;scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+header{--n:calc(2.7rem + 8px);clip-path:inset(0 round 26px);transition:transform .42s cubic-bezier(.22,1,.36,1),clip-path .42s cubic-bezier(.22,1,.36,1)}
+header .row{position:relative;z-index:1;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+#q{display:block;height:2.7rem;transition:opacity .18s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility .42s}
+header.mini{transform:translateY(calc(-1 * var(--n)));clip-path:inset(var(--n) 0 0 0 round 26px)}
+header.mini .row{transform:translateY(var(--n))}
+header.mini #q{opacity:0;transform:translate(-40px,var(--n)) scale(.96);visibility:hidden}
+.scrolling body::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){header,header .row,#q{transition:none}}
+kbd{white-space:normal}.sc p{margin-bottom:10px}
+.sc{display:flow-root;cursor:auto}.sc h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
+details{margin:0 0 10px}summary{cursor:pointer;color:var(--ac);font-weight:700;padding:6px 0}details h4{margin:10px 0 2px;font-size:.9rem;color:var(--ac)}details p{margin:0!important;overflow-wrap:anywhere}
+#list{align-items:start}input::placeholder{color:var(--mute);opacity:1}
+.quiz,.ch{grid-column:1/-1}.ch{margin:14px 4px 0;color:var(--ac)}.quiz button{display:block;width:100%;text-align:left;margin:6px 0;border-radius:16px}.ok{border-color:#22c55e!important;background:rgba(34,197,94,.3)!important}.no{border-color:#ef4444!important;background:rgba(239,68,68,.3)!important}
+</style><style>
+:root{--blur:7px;--a:.06}
+.light{--a:.34}
+.glass,#bar{background:linear-gradient(160deg,rgba(255,255,255,calc(var(--a) + .08)),rgba(255,255,255,var(--a)) 40%,rgba(255,255,255,calc(var(--a) + .03)));border:1px solid rgba(255,255,255,.14);box-shadow:inset 1px 1px 0 -.3px var(--shine),inset -1px -1px 0 -.3px rgba(255,255,255,.22),0 8px 24px rgba(2,6,23,.22)}
+.light .glass,.light #bar{border-color:rgba(255,255,255,.8)}
+header,#bar,dialog{backdrop-filter:blur(var(--blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--blur)) saturate(160%)}
+#info{backdrop-filter:none;-webkit-backdrop-filter:none}
+.sc{background:rgba(255,255,255,var(--a));box-shadow:inset 0 1px 0 rgba(255,255,255,.18);content-visibility:auto;contain-intrinsic-size:auto 170px}
+dialog{background-color:color-mix(in srgb,var(--bg) 82%,transparent)}
+main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(94vw,430px);display:grid;grid-template-columns:repeat(5,1fr);padding:5px;border-radius:99px;z-index:4}
+#bar button{position:relative;border:0;background:none;padding:5px 0;font-size:.72rem;line-height:1.3;min-height:48px}
+#bar b{display:block;font-size:1.15rem;font-weight:400}
+#bar [aria-current]{color:var(--ac);font-weight:700}
+#bub{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:99px;background:rgba(255,255,255,calc(var(--a) + .09));box-shadow:inset 1px 1px 0 -.3px var(--shine),inset -1px -1px 0 -.3px var(--line);transition:transform .38s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.lite header,.lite #bar,.lite dialog{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:color-mix(in srgb,var(--bg) 90%,transparent)}
+.calm #bub{transition:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#bub{transition:none}}
+</style><style>
+dialog#dlg{width:min(100vw,460px);max-width:100vw;max-height:88dvh;margin:auto auto 0;padding:0;border-radius:28px 28px 0 0;overflow:hidden}
+dialog#dlg{background-color:color-mix(in srgb,var(--bg) 94%,transparent)}#dlg[open]{display:flex;flex-direction:column}#dlg::backdrop{background:rgba(2,6,23,.45)}
+.top{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}.top h2{flex:1;margin:0;text-align:center}
+.top button{width:44px;height:44px;padding:0;font-size:1.2rem}
+.body2{overflow-y:auto;overscroll-behavior:contain;padding:4px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+.body2 h3{font-size:.9rem;color:var(--mute);margin:14px 4px 6px}
+.grp{border:1px solid var(--line);border-radius:20px;padding:4px 12px;background:rgba(255,255,255,var(--a))}
+.grp label{min-height:48px;margin:0}.grp button,#close{display:block;width:100%;margin:8px 0;min-height:44px}
+#data{width:100%;font:.8rem monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+#accent{width:56px;height:36px;padding:4px;border-radius:12px}#accent::-webkit-color-swatch-wrapper{padding:0}#accent::-webkit-color-swatch{border:0;border-radius:8px}#wipe{color:#f87171}#close{margin-top:16px}
+</style><style>
+dialog#dlg{backdrop-filter:none;-webkit-backdrop-filter:none}
+dialog#dlg{will-change:transform;box-shadow:none}.top{touch-action:none}.top::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:var(--mute);opacity:.6}.top{position:relative;padding-top:18px!important}
+.sheet header,.sheet #bar{backdrop-filter:none;-webkit-backdrop-filter:none}.sheet body::before{animation-play-state:paused}
+#dlg[open]::backdrop{animation:fade .38s ease both}
+#dlg[open].out{pointer-events:none}
+#dlg[open].out::backdrop{animation:unfade .28s ease both}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes down{from{transform:none}to{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes unfade{from{opacity:1}to{opacity:0}}
+.calm #dlg,.calm #dlg::backdrop{animation:none!important}
+@media(prefers-reduced-motion:reduce){#dlg[open],#dlg[open]::backdrop{animation:none!important}}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0d1228"></head><body>
+<main>
+<header class="glass"><div class="row"><h1>🛡️ Hack Lab</h1><button id="lang"></button><button id="gear" aria-label="Settings">⚙</button></div>
+<input id="q" type="search"><nav id="tabs"></nav></header>
+<section class="glass" id="info" aria-live="polite"></section>
+<div id="list"></div>
+</main>
+<nav id="bar"><span id="bub"></span></nav>
+<dialog id="dlg" class="glass"><div class="top"><button type="button" id="back">‹</button><h2 id="st"></h2><button type="button" id="x" aria-label="Close">✕</button></div><div class="body2"><h3 id="g1"></h3><div class="grp"><label><span id="l0"></span><select id="sl"><option value="bn">বাংলা</option><option value="en">English</option></select></label><label><span id="l1"></span><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label><span id="l8"></span><input type="color" id="accent"></label><label><span id="l2"></span><select id="font"><option value="">Hind Siliguri</option><option value="system-ui">System</option><option value="serif">Serif</option><option value="monospace">Mono</option></select></label><label><span id="l3"></span><input type="range" id="size" min="14" max="21"></label></div><h3 id="g2"></h3><div class="grp"><label><span id="l6"></span><input type="range" id="clear" min="2" max="24"></label><label><span id="l4"></span><input type="range" id="blur" min="0" max="14"></label><label><span id="l5"></span><input type="checkbox" id="motion"></label><label><span id="l7"></span><input type="checkbox" id="lite"></label></div><h3 id="g3"></h3><div class="grp"><button type="button" id="exp"></button><button type="button" id="imp"></button><textarea id="data" rows="3"></textarea><p class="mute" id="msg" aria-live="polite"></p><button type="button" id="def"></button><button type="button" id="wipe"></button></div><button type="button" id="close"></button></div></dialog>
+<script>
+const CATS=[["সব","All"],["রোডম্যাপ","Roadmap"],["ভিত্তি","Basics"],["OS: Linux/Windows","OS"],["নেটওয়ার্ক","Network"],["ওয়েব ও API","Web & API"],["ক্রিপ্টো ও পাসওয়ার্ড","Crypto"],["মানুষ ও ম্যালওয়্যার","Human & malware"],["Wi-Fi · Mobile · IoT","Wireless & IoT"],["Cloud · AD · AI","Cloud, AD & AI"],["Pentest","Pentest"],["Blue Team","Blue team"],["ল্যাব ও টুল","Labs & tools"],["প্রম্পট","Prompts"],["আইন ও ক্যারিয়ার","Law & career"],["কুইজ","Quiz"],["★ প্রিয়","★ Favorites"],["HTTP","HTTP"],["প্রোগ্রামিং","Programming"],["ডেটাবেস","Databases"],["Recon ও OSINT","Recon & OSINT"],["Exploit ও বাইনারি","Exploits & binary"],["ফরেনসিক ও RE","Forensics & RE"],["প্রাইভেসি","Privacy"]];
+const ORDER=[0,1,17,2,3,4,18,19,5,6,20,10,21,7,8,9,11,22,23,12,13,14,15,16];
+const MOVE={"Reconnaissance ও Enumeration":20,"OSINT ও Digital Footprint":20,"Digital Forensics":22,"Reverse Engineering · CTF":22};
+const QZ=[["অন্যের ওয়েবসাইট অনুমতি ছাড়া স্ক্যান করা যাবে?","May you scan a site without permission?",["হ্যাঁ, শুধু দেখলে|Yes, just looking","না, লিখিত অনুমতি লাগবে|No, written permission is needed","রাতে করলে|Only at night"],1],
+["SQL Injection-এর মূল প্রতিকার?","Main fix for SQL injection?",["Parameterized query","Base64","পোর্ট বদল|Change port"],0],
+["কোনটি একমুখী?","Which is one-way?",["Encryption","Encoding","Hashing"],2],
+["HTTPS থাকলেই কি সাইট বিশ্বস্ত?","Does HTTPS make a site trustworthy?",["হ্যাঁ|Yes","না|No","শুধু মোবাইলে|Only on mobile"],1],
+["Ransomware থেকে ফিরতে সবচেয়ে কাজের?","Best for ransomware recovery?",["আলাদা রাখা ব্যাকআপ|Separate backups","লম্বা ইউজারনেম|Long username","ডার্ক থিম|Dark theme"],0],
+["HTTPS-এর সাধারণ পোর্ট?","Usual HTTPS port?",["22","443","3389"],1],
+["অন্যের ID বসিয়ে তার রেকর্ড দেখা কী?","Viewing a record by changing an ID is?",["XSS","IDOR","DDoS"],1],
+["কেউ ফোনে OTP চাইলে?","Someone phones asking for your OTP?",["দেবেন|Share it","অর্ধেক দেবেন|Share half","দেবেন না, নিজে যাচাই করবেন|Refuse and verify"],2],
+["403 মানে কী?","What does 403 mean?",["পেজ নেই|Not found","অনুমতি নেই|Forbidden","সার্ভার বন্ধ|Server down"],1],
+["কোন cookie flag script-কে পড়তে দেয় না?","Which cookie flag blocks script access?",["Secure","SameSite","HttpOnly"],2],
+["কোনটি সাধারণত idempotent নয়?","Which is usually not idempotent?",["POST","PUT","DELETE"],0],
+["DNS-এর কাজ কী?","What does DNS do?",["নামকে IP বানায়|Maps names to IPs","ফাইল এনক্রিপ্ট করে|Encrypts files","ভাইরাস মোছে|Removes viruses"],0],
+["পাসওয়ার্ড রাখতে কোনটি উপযুক্ত?","Which suits password storage?",["Base64","Argon2id","সাধারণ লেখা|Plain text"],1],
+["Passive recon কোনটি?","Which is passive recon?",["পোর্ট স্ক্যান|Port scan","লগইন চেষ্টা|Login attempts","Certificate log পড়া|Reading certificate logs"],2],
+["Reverse shell-এ সংযোগ শুরু করে কে?","Who starts a reverse shell connection?",["আক্রান্ত মেশিন|The target machine","DNS সার্ভার|The DNS server","রাউটার|The router"],0],
+["ফরেনসিকে আগে কী সংগ্রহ করবেন?","What is collected first in forensics?",["পুরোনো ব্যাকআপ|Old backups","RAM-এর তথ্য|Memory contents","ডিস্কের ছবি ফাইল|Photos on disk"],1],
+["Incognito mode কী করে?","What does incognito do?",["পুরো বেনামি করে|Full anonymity","ভাইরাস আটকায়|Blocks malware","ডিভাইসে history রাখে না|Keeps no local history"],2],
+["Buffer overflow-এর মূল কারণ?","Root cause of buffer overflow?",["সীমা যাচাই না করা|Missing bounds checks","ধীর ইন্টারনেট|Slow internet","ছোট পাসওয়ার্ড|Short password"],0]];
+const S=`1|ধাপ ০: নিয়ম ও মানসিকতা~Stage 0: rules and mindset
+অনুমতি, scope আর সততা দিয়ে শুরু।~Start with permission, scope and honesty.
+এথিক্যাল হ্যাকার মালিকের অনুমতি নিয়ে দুর্বলতা খোঁজেন, যাতে অপরাধী পাওয়ার আগেই ঠিক করা যায়। White hat অনুমতি নিয়ে কাজ করে, black hat অনুমতি ছাড়া ক্ষতি করে, grey hat অনুমতি ছাড়া ঢোকে কিন্তু ক্ষতির উদ্দেশ্য থাকে না (তবু বেআইনি)।¶¶শিখবেন: অনুমতি, scope, আইন, দায়িত্বশীল প্রকাশ।¶পরের ধাপে যাবেন যখন: কোনটা বৈধ আর কোনটা নয় তা উদাহরণ দিয়ে বলতে পারবেন।~Ethical hackers find weaknesses with the owner's consent so they get fixed first. White hats have permission, black hats cause harm without it, grey hats intrude without permission (still illegal). Move on when you can explain what is allowed.
+নিজের জন্য একটা প্রতিজ্ঞা লিখুন: কোন সিস্টেমে পরীক্ষা করবেন, কোনটায় কখনো না।~Write your own pledge: what you will test and what you never will.
+লিখিত অনুমতি, সময়সীমা, scope আর জরুরি যোগাযোগ ছাড়া কোনো টেস্ট নয়।~No test without written permission, dates, scope and an emergency contact.
+
+1|ধাপ ১: ভিত্তি (১–২ মাস)~Stage 1: foundations (1–2 months)
+কম্পিউটার, অপারেটিং সিস্টেম ও নেটওয়ার্ক।~Computers, operating systems, networking.
+CPU, RAM, ফাইল সিস্টেম, প্রসেস, ইউজার ও অনুমতি বুঝুন। TCP/IP, DNS, HTTP শিখুন। ভিত্তি দুর্বল হলে টুল চালাতে পারবেন, কিন্তু ফলাফল বুঝবেন না।¶¶ক্রম: ১. ফাইল, প্রসেস, ইউজার ২. Linux কমান্ড ৩. IP, port, TCP ৪. DNS ৫. HTTP অধ্যায়ের ১০টি কার্ড।¶পরের ধাপে যাবেন যখন: URL লেখা থেকে পেজ আসা পর্যন্ত ধাপগুলো বুঝিয়ে বলতে পারবেন।~Learn CPU, memory, filesystems, processes, users, permissions, TCP/IP, DNS and HTTP. Without these you can run tools but not read results. Files, Linux, TCP/IP, DNS, HTTP. Move on when you can explain a page load.
+একটি ভার্চুয়াল মেশিনে Linux ইনস্টল করুন।~Install Linux in a virtual machine.
+পরীক্ষার আগে VM snapshot রাখুন।~Take a VM snapshot before experiments.
+
+1|ধাপ ২: স্ক্রিপ্টিং (১–২ মাস)~Stage 2: scripting (1–2 months)
+Bash, Python আর কিছুটা JavaScript ও SQL।~Bash, Python, some JavaScript and SQL.
+স্ক্রিপ্ট জানলে বারবারের কাজ স্বয়ংক্রিয় করা যায় আর অন্যের কোড পড়ে দুর্বলতা বোঝা যায়।¶¶ক্রম: Bash → Python (ফাইল, loop, function, requests) → JavaScript (DOM, fetch) → SQL (SELECT, WHERE, JOIN)।¶প্রজেক্ট: নিজের সাইটের status ও নিরাপত্তা header যাচাই করার স্ক্রিপ্ট।¶পরের ধাপে যাবেন যখন: না দেখে স্ক্রিপ্টটা লিখতে পারবেন।~Scripting automates repetitive work and lets you read code for flaws. Project: a script that checks your site's status and security headers.
+লগ ফাইল থেকে ব্যর্থ লগইন গোনার Python স্ক্রিপ্ট লিখুন।~Write a Python script that counts failed logins in a log.
+কোডে পাসওয়ার্ড বা API key লিখে রাখবেন না।~Never hard-code passwords or API keys.
+
+1|ধাপ ৩: সিকিউরিটি ও ল্যাব (২–৪ মাস)~Stage 3: security and labs (2–4 months)
+ওয়েব ও নেটওয়ার্ক ল্যাবে হাতে-কলমে।~Hands-on web and network labs.
+OWASP Top 10, স্ক্যানিং, লগ বিশ্লেষণ ও রিপোর্ট লেখা শিখুন। TryHackMe ও PortSwigger দিয়ে শুরু করা ভালো।¶¶ক্রম: proxy → authentication ও session → access control → SQLi → XSS → CSRF → SSRF → রিপোর্ট।¶প্রতি বিষয়ে: তত্ত্ব, ল্যাব, প্রতিকার, নোট।¶পরের ধাপে যাবেন যখন: কয়েকটি ল্যাব সমাধান না দেখে করতে ও প্রতিকার বলতে পারবেন।~Learn the OWASP Top 10, scanning, log analysis and reporting on TryHackMe and PortSwigger. Proxy, auth, access control, injection, reporting.
+প্রতিটি সমাধানের পর নিজের ভাষায় নোট: কারণ, প্রভাব, প্রতিকার।~After each lab note the cause, impact and fix.
+শুধু ল্যাবের নির্ধারিত টার্গেটেই পরীক্ষা করুন।~Test only the lab's intended targets.
+
+1|ধাপ ৪: বিশেষায়ন~Stage 4: specialise
+Web, Network, Cloud, Mobile, ফরেনসিক বা SOC।~Web, network, cloud, mobile, forensics or SOC.
+একটি দিক বেছে গভীরে যান। Red team আক্রমণ অনুকরণ করে, Blue team প্রতিরক্ষা করে, Purple team দুই পক্ষকে একসাথে কাজ করায়।¶¶Web: HTTP ও API গভীরে। Network: routing, firewall, AD। Cloud: IAM, storage। SOC: log, SIEM।¶লক্ষ্য: বেছে নেওয়া দিকে ৩টি write-up, ১টি ছোট টুল, ১টি নমুনা রিপোর্ট।~Pick a track. Red teams simulate attackers, blue teams defend, purple teams connect them. Goal: three write-ups, one tool, one sample report.
+পোর্টফোলিওতে ল্যাব write-up ও নিজের তৈরি ছোট টুল রাখুন।~Build a portfolio of lab write-ups and small tools.
+ল্যাব প্ল্যাটফর্মের write-up প্রকাশের নিয়ম মানুন।~Respect each platform's write-up rules.
+
+17|HTTP কী ও কীভাবে চলে~What HTTP is
+ব্রাউজার ও সার্ভারের কথা বলার নিয়ম।~The rules browsers and servers use to talk.
+HTTP হলো request-response প্রোটোকল: client অনুরোধ পাঠায়, server উত্তর দেয়।¶ধাপ: ১. DNS থেকে IP ২. TCP সংযোগ (HTTP/3 হলে QUIC) ৩. TLS handshake (HTTPS) ৪. request ৫. response ৬. ব্রাউজার পেজ আঁকে।¶HTTP stateless: আগের অনুরোধ নিজে মনে রাখে না, তাই cookie বা token লাগে।~Client sends a request, server replies. DNS, connection, TLS, request, response, render. HTTP is stateless, so cookies or tokens carry identity.
+ব্রাউজারে F12 → Network খুলে নিজের একটি পেজ reload করুন।~Open DevTools, Network and reload your own page.
+HTTP-তে তথ্য খোলা থাকে; HTTPS ব্যবহার করুন।~Plain HTTP is readable in transit; use HTTPS.
+
+17|URL-এর গঠন~URL anatomy
+ঠিকানার প্রতিটি অংশ।~Each part of an address.
+https://shop.example.com:443/items/5?sort=price#top¶https = scheme; shop.example.com = host; 443 = port; /items/5 = path; sort=price = query; top = fragment (সার্ভারে যায় না)।¶scheme, host, port তিনটি মিলে origin। বিশেষ অক্ষর percent-encoding হয়: space = %20।~Scheme, host, port, path, query, fragment. The fragment is not sent to the server. Scheme, host and port form the origin.
+তিনটি URL ভেঙে অংশগুলো লিখুন।~Break down three URLs.
+Query-তে পাসওয়ার্ড বা token নয়; তা log ও history-তে থেকে যায়।~Keep secrets out of query strings.
+
+17|Request ও Response~Request and response
+বার্তার ভেতরে কী থাকে।~What a message contains.
+Request: প্রথম লাইন, header, ফাঁকা লাইন, body।¶POST /login HTTP/1.1¶Host: lab.local¶Content-Type: application/x-www-form-urlencoded¶¶user=demo&pass=demo123¶¶Response:¶HTTP/1.1 302 Found¶Location: /home¶Set-Cookie: sid=abc; HttpOnly; Secure¶¶সাধারণ body ধরন: form, multipart (ফাইল), JSON।~A start line, headers, a blank line, then an optional body (form, multipart or JSON).
+curl -v https://example.com চালিয়ে > ও < লাইন মেলান।~Run curl -v and compare sent and received lines.
+Client থেকে আসা সবকিছু বদলানো যায়; সার্ভারে যাচাই করুন।~Validate everything on the server.
+
+17|HTTP Method~HTTP methods
+অনুরোধের উদ্দেশ্য।~What the request intends.
+GET: পড়া। POST: তৈরি বা জমা। PUT: পুরোটা বদল। PATCH: আংশিক বদল। DELETE: মোছা। HEAD: শুধু header। OPTIONS: কী অনুমোদিত।¶Safe (অবস্থা বদলায় না): GET, HEAD, OPTIONS। Idempotent (বারবার পাঠালেও ফল একই): safe গুলো, PUT, DELETE। POST সাধারণত নয়।~GET reads, POST submits, PUT replaces, PATCH edits, DELETE removes. PUT and DELETE are idempotent; POST usually is not.
+নিজের ল্যাব API-তে Postman দিয়ে প্রতিটি method চালান।~Try each method on your lab API.
+প্রতিটি method-এ আলাদা করে অনুমতি যাচাই; GET দিয়ে ডেটা বদল নয়।~Authorise every method; never change data on GET.
+
+17|Status Code~Status codes
+সার্ভার কী বলল।~What the server answered.
+1xx তথ্য। 2xx সফল: 200 OK, 201 তৈরি, 204 body নেই।¶3xx: 301 ও 308 স্থায়ী, 302 ও 307 অস্থায়ী (307/308 method বদলায় না), 304 cache ব্যবহার করো।¶4xx: 400 ভুল অনুরোধ, 401 পরিচয় দাও, 403 অনুমতি নেই, 404 নেই, 405 method চলে না, 429 অতিরিক্ত অনুরোধ।¶5xx: 500 ভেতরের ত্রুটি, 502 gateway খারাপ উত্তর পেল, 503 সেবা অচল, 504 সময় শেষ।~1xx info, 2xx success, 3xx redirect, 4xx client error, 5xx server error. 401 means unauthenticated, 403 forbidden.
+ল্যাবে 200, 301, 403, 404 তৈরি করে দেখুন।~Produce these codes in a lab.
+Error পেজে stack trace দেখাবেন না।~Never expose stack traces.
+
+17|Header~Headers
+বার্তার বাড়তি তথ্য।~Metadata about a message.
+Request: Host, User-Agent, Accept, Authorization, Cookie, Origin, Referer।¶Response: Content-Type, Set-Cookie, Location, Cache-Control, Server।¶নিরাপত্তা header: Strict-Transport-Security (HTTPS বাধ্য), Content-Security-Policy (কোন script চলবে), X-Content-Type-Options: nosniff, frame-ancestors (CSP-র অংশ, clickjacking রোধ), Referrer-Policy।~Request and response headers carry metadata. Key security headers: HSTS, CSP, nosniff, frame-ancestors, Referrer-Policy.
+curl -I দিয়ে নিজের সাইটের header দেখুন।~Check your site with curl -I.
+User-Agent ও Referer বিশ্বাস করে অনুমতি দেবেন না।~Never authorise by User-Agent or Referer.
+
+17|Cookie, Session ও Token~Cookies, sessions, tokens
+লগইন কীভাবে মনে থাকে।~How a login is remembered.
+Session: সার্ভার তথ্য রাখে, ব্রাউজার cookie-তে শুধু এলোমেলো ID রাখে।¶Cookie flag: HttpOnly (script পড়তে পারে না), Secure (শুধু HTTPS), SameSite (অন্য সাইট থেকে পাঠানো সীমিত), Max-Age (মেয়াদ)।¶JWT: header.payload.signature। payload শুধু encode করা, গোপন নয়। সার্ভারকে signature, algorithm ও মেয়াদ যাচাই করতে হয়।¶Authentication = আপনি কে; Authorization = কী করতে পারেন।~Sessions keep data server-side. Use HttpOnly, Secure and SameSite. A JWT payload is readable, so verify signature and expiry.
+DevTools → Application-এ নিজের অ্যাপের cookie flag দেখুন।~Inspect your app's cookie flags.
+লগইনের পর নতুন session ID; logout-এ সার্ভারে বাতিল।~Rotate on login, revoke on logout.
+
+17|Same-Origin Policy ও CORS~Same-origin policy and CORS
+কোন সাইট কার উত্তর পড়তে পারে।~Who may read whose response.
+Same-Origin Policy এক origin-এর script-কে অন্য origin-এর উত্তর পড়তে দেয় না।¶CORS সার্ভারকে ব্যতিক্রম দিতে দেয়: Access-Control-Allow-Origin। কিছু অনুরোধের আগে OPTIONS preflight যায়।¶CORS CSRF-এর প্রতিকার নয়।~The same-origin policy blocks cross-origin reads; CORS relaxes it. CORS is not CSRF protection.
+ল্যাবে দুই port-এ দুটি অ্যাপ চালিয়ে CORS error দেখুন।~Trigger a CORS error between two ports.
+যেকোনো Origin হুবহু ফেরত দিয়ে credentials অনুমোদন নয়।~Never reflect any origin with credentials.
+
+17|HTTPS ও TLS~HTTPS and TLS
+এনক্রিপ্ট করা HTTP।~HTTP inside encryption.
+TLS তিনটি জিনিস দেয়: গোপনীয়তা, অখণ্ডতা, সার্ভারের পরিচয়।¶Handshake: ব্রাউজার সমর্থিত পদ্ধতি পাঠায়, সার্ভার certificate দেয়, ব্রাউজার CA সই, ডোমেইন ও মেয়াদ যাচাই করে, দুই পক্ষ অস্থায়ী session key বানায়।¶TLS 1.3 বা 1.2 ব্যবহার করুন। পথে host নাম (SNI) সাধারণত দেখা যেতে পারে, path ও body নয়।~TLS gives secrecy, integrity and server identity. Use 1.2 or 1.3. The host name is usually visible; path and body are not.
+ব্রাউজারে certificate-এর issuer ও মেয়াদ দেখুন।~Read a certificate's issuer and expiry.
+Certificate সতর্কতা এড়িয়ে যাবেন না।~Do not bypass certificate warnings.
+
+17|Cache, Proxy ও HTTP সংস্করণ~Caching, proxies, versions
+গতি ও পথের মধ্যস্থতাকারী।~Speed and intermediaries.
+Cache-Control: max-age কতক্ষণ রাখবে; no-cache ব্যবহারের আগে যাচাই; no-store একদম রাখবে না। ETag দিয়ে 304 আসে।¶Forward proxy client-এর পক্ষে, reverse proxy সার্ভারের পক্ষে (load balancer, CDN, WAF)।¶HTTP/1.1 টেক্সট, সংযোগ পুনর্ব্যবহার। HTTP/2 binary, এক সংযোগে অনেক অনুরোধ। HTTP/3 চলে QUIC (UDP) দিয়ে।~no-store forbids caching, no-cache revalidates. HTTP/2 multiplexes; HTTP/3 runs over QUIC.
+Network ট্যাবে 304 ও protocol কলাম দেখুন।~Find 304s and the protocol column.
+ব্যক্তিগত উত্তরে Cache-Control: no-store।~Use no-store for private data.
+
+2|CIA Triad
+গোপনীয়তা, অখণ্ডতা, সহজলভ্যতা।~Confidentiality, integrity, availability.
+Confidentiality: শুধু অনুমোদিতরা দেখবে। Integrity: তথ্য অননুমোদিতভাবে বদলাবে না। Availability: দরকারের সময় সেবা পাওয়া যাবে। প্রতিটি আক্রমণ অন্তত একটিকে ভাঙে।~Only authorised people read data, it is not tampered with, and it is there when needed. Every attack breaks at least one.
+ডেটা ফাঁস, ওয়েবসাইট বিকৃতি ও DDoS কোনটি কী ভাঙে মিলিয়ে দেখুন।~Map a data leak, defacement and DDoS to each pillar.
+এনক্রিপশন, hash ও ব্যাকআপ যথাক্রমে তিনটিকে সহায়তা করে।~Encryption, hashing and backups support them respectively.
+
+2|Threat · Vulnerability · Risk
+হুমকি, দুর্বলতা ও ঝুঁকি আলাদা।~Threat, weakness and risk differ.
+Vulnerability হলো দুর্বলতা, Threat যে সেটা কাজে লাগাতে পারে, Risk হলো ঘটার সম্ভাবনা ও ক্ষতির মাত্রা। Exploit হলো দুর্বলতা কাজে লাগানোর পদ্ধতি। CVE একটি দুর্বলতার আইডি, CVSS তার তীব্রতার স্কোর।~A vulnerability is a flaw, a threat could use it, risk weighs likelihood and impact. CVE identifies a flaw; CVSS scores severity.
+যেকোনো একটি পুরোনো CVE পড়ে কারণ ও প্যাচ খুঁজুন।~Read an old CVE and find its cause and patch.
+ঝুঁকি অনুযায়ী আগে-পরে ঠিক করুন, শুধু স্কোর দেখে নয়।~Prioritise by real risk, not score alone.
+
+2|প্রতিরক্ষার মূলনীতি~Core defence principles
+Least privilege, স্তরভিত্তিক সুরক্ষা, Zero Trust।~Least privilege, defence in depth, Zero Trust.
+যার যতটুকু দরকার ততটুকু অনুমতি। একটি স্তর ভাঙলে পরেরটা আটকাবে। নেটওয়ার্কের ভেতরে থাকলেই বিশ্বাস নয়, প্রতিবার যাচাই।~Grant only what is needed, layer controls, and verify every request even inside the network.
+নিজের ফোনের অ্যাপ permission পর্যালোচনা করুন।~Review your phone's app permissions.
+আপডেট, MFA, ব্যাকআপ ও লগিং: এই চারটি আগে।~Start with updates, MFA, backups and logging.
+
+2|Threat Modeling
+কী রক্ষা করছি, কার থেকে, কীভাবে।~What we protect, from whom, and how.
+STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege। MITRE ATT&CK বাস্তব আক্রমণকারীদের কৌশলের জ্ঞানভান্ডার।~STRIDE lists six threat types; MITRE ATT&CK catalogues real attacker techniques.
+একটি লগইন পেজের ডেটা প্রবাহ এঁকে STRIDE প্রয়োগ করুন।~Draw a login data flow and apply STRIDE.
+ডিজাইনের সময়েই ঝুঁকি ধরুন।~Catch risks at design time.
+
+2|Virtualization ও Git~Virtualization and Git
+ল্যাব ও কোড সামলানোর হাতিয়ার।~Tools for labs and code.
+VM একটি কম্পিউটারের ভেতরে আলাদা কম্পিউটার। snapshot দিয়ে আগের অবস্থায় ফেরা যায়। Git কোডের পরিবর্তনের ইতিহাস রাখে।~VMs isolate systems; Git tracks changes.
+একটি স্ক্রিপ্ট Git-এ commit করুন।~Commit one script.
+Git ইতিহাসে key থেকে গেলে key বদলান।~Rotate any key committed to Git.
+
+3|pwd · ls -la · cd
+অবস্থান দেখা ও চলাচল।~See where you are and move around.
+pwd বর্তমান ফোল্ডার, ls -la লুকানো ফাইলসহ তালিকা ও অনুমতি, cd ফোল্ডার বদলায়। mkdir, cp, mv, rm দিয়ে ফাইল সামলানো হয়।~pwd prints the folder, ls -la lists everything with permissions, cd moves. mkdir, cp, mv, rm manage files.
+$HOME/lab ফোল্ডার বানিয়ে ফাইল কপি-মুভ করুন।~Make $HOME/lab and copy and move files.
+rm -rf চালানোর আগে পথটি দুবার পড়ুন।~Read the path twice before rm -rf.
+
+3|cat · grep · find
+ফাইল পড়া ও খোঁজা।~Read and search files.
+cat ফাইল দেখায়, grep লেখা খোঁজে, find নাম বা অনুমতি দিয়ে ফাইল খোঁজে। পাইপ (|) এক কমান্ডের ফল আরেকটিতে দেয়।~cat shows files, grep searches text, find locates files, and pipes chain commands.
+grep -i "failed" /var/log/auth.log (নিজের মেশিনে)।~grep -i "failed" /var/log/auth.log on your machine.
+লগে সংবেদনশীল তথ্য থাকে; শেয়ার করার আগে মুছুন।~Redact logs before sharing.
+
+3|chmod · chown · sudo
+অনুমতি ও মালিকানা।~Permissions and ownership.
+r=4, w=2, x=1। chmod 640 মানে মালিক পড়া-লেখা, গ্রুপ পড়া, অন্যরা কিছু না। sudo সাময়িক অ্যাডমিন ক্ষমতা দেয়।~r=4, w=2, x=1. 640 is owner read-write, group read, others none. sudo grants temporary admin power.
+একটি ফাইলে 600 দিয়ে ls -l দেখুন।~Set 600 on a file and check ls -l.
+chmod 777 এড়ান; root দিয়ে রোজকার কাজ নয়।~Avoid 777 and daily root use.
+
+3|ps · top · ss
+প্রসেস ও খোলা সংযোগ।~Processes and connections.
+ps ও top চলমান প্রসেস দেখায়; ss -tulpn কোন সার্ভিস কোন পোর্টে শুনছে তা দেখায়।~ps and top show processes; ss -tulpn shows listening services.
+অচেনা পোর্ট পেলে কোন প্রোগ্রাম খুলেছে খুঁজুন।~Trace an unfamiliar port to its program.
+অপ্রয়োজনীয় সার্ভিস বন্ধ রাখুন।~Disable unused services.
+
+3|Windows ও PowerShell~Windows and PowerShell
+বেশিরভাগ অফিসের ডেস্কটপ Windows।~Most office desktops run Windows.
+Registry, Services, Event Viewer ও Defender চিনুন। Get-Process, Get-Service, Get-WinEvent দরকারি। লগইন সফল 4624, ব্যর্থ 4625।~Know the registry, services, Event Viewer and Defender. Event 4624 is a successful logon, 4625 a failed one.
+নিজের PC-তে ভুল পাসওয়ার্ড দিয়ে 4625 খুঁজুন (auditing চালু থাকলে)।~Mistype your password and find event 4625 (if auditing is on).
+PowerShell logging ও আপডেট চালু রাখুন।~Enable PowerShell logging and updates.
+
+3|Linux Privilege Escalation~Linux privilege escalation
+সাধারণ ইউজার থেকে বেশি ক্ষমতা।~Gaining higher rights.
+সাধারণ কারণ: ভুল sudo নিয়ম, অপ্রয়োজনীয় SUID ফাইল, লেখা যায় এমন script যা root চালায়, পুরোনো kernel।~Causes: loose sudo rules, needless SUID files, writable root scripts, old kernels.
+নিজের VM-এ sudo -l ও find / -perm -4000 চালান।~Run sudo -l and list SUID files on your VM.
+Least privilege, প্যাচ, অনুমতি নিয়মিত পরীক্ষা।~Least privilege, patching, audits.
+
+3|Windows Privilege Escalation~Windows privilege escalation
+ভুল কনফিগে admin ক্ষমতা।~Admin rights through misconfiguration.
+দুর্বল service অনুমতি, unquoted service path, সংরক্ষিত পাসওয়ার্ড ও AlwaysInstallElevated সাধারণ কারণ।~Weak service rights, unquoted paths, stored passwords, AlwaysInstallElevated.
+ল্যাব VM-এ whoami /priv পড়ুন।~Read whoami /priv on a lab VM.
+প্যাচ, আলাদা admin অ্যাকাউন্ট, LAPS।~Patch, separate admins, LAPS.
+
+4|IP · MAC · Subnet
+ঠিকানা ও নেটওয়ার্ক ভাগ।~Addresses and network division.
+IP যুক্তিগত ঠিকানা, MAC কার্ডের ঠিকানা। 192.168.x.x, 10.x.x.x, 172.16–31.x.x প্রাইভেট। /24 মানে ২৫৬টি ঠিকানা।~IP is logical, MAC is hardware. Those ranges are private; a /24 has 256 addresses.
+ip a ও ip route দিয়ে নিজের নেটওয়ার্ক দেখুন।~Run ip a and ip route.
+IoT ও অতিথি ডিভাইস আলাদা নেটওয়ার্কে রাখুন।~Segment IoT and guest devices.
+
+4|TCP/IP · OSI · Port
+তথ্য কীভাবে যায়।~How data travels.
+OSI-র ৭ স্তর: Physical, Data Link, Network, Transport, Session, Presentation, Application। TCP তিন ধাপে সংযোগ করে (SYN, SYN-ACK, ACK); UDP করে না। পোর্ট: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 3389 RDP।~Seven OSI layers. TCP uses a three-way handshake, UDP does not. Ports: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 3389 RDP.
+Wireshark-এ নিজের ব্রাউজিংয়ের handshake দেখুন।~Watch your own handshake in Wireshark.
+যে পোর্ট দরকার নেই তা firewall-এ বন্ধ।~Close unneeded ports.
+
+4|DNS · HTTP · TLS
+নাম, অনুরোধ ও এনক্রিপশন।~Names, requests and encryption.
+DNS নামকে IP বানায়। HTTP status: 200 সফল, 301 সরানো, 403 নিষেধ, 404 নেই, 500 সার্ভার ত্রুটি। HTTPS পথে তথ্য গোপন রাখে, কিন্তু সাইটটি সৎ কিনা প্রমাণ করে না।~DNS maps names to IPs. HTTPS protects data in transit but does not prove a site is honest.
+dig example.com ও curl -I https://example.com চালান।~Run dig example.com and curl -I https://example.com.
+ডোমেইন ভালোভাবে পড়ুন; HSTS ব্যবহার করুন।~Check domains carefully; use HSTS.
+
+4|Nmap
+পোর্ট ও সার্ভিস আবিষ্কার।~Port and service discovery.
+অনুমোদিত সিস্টেমে কোন পোর্ট খোলা ও কোন সংস্করণ চলছে তা জানায়। open, closed, filtered ফলাফল বুঝুন।~Shows open ports and versions on authorised hosts, reported as open, closed or filtered.
+nmap -sV 127.0.0.1~nmap -sV 127.0.0.1
+অন্যের IP স্ক্যান নয়; নিজের নেটওয়ার্কে নিয়মিত তালিকা করুন।~Never scan others; inventory your own network.
+
+4|Wireshark · Sniffing
+প্যাকেট বিশ্লেষণ।~Packet analysis.
+প্যাকেট ধরে প্রোটোকল দেখা যায়। এনক্রিপ্ট না করা HTTP বা FTP-তে পাসওয়ার্ড পড়া সম্ভব। ফিল্টার: dns, http, tcp.port==443।~Captures traffic; unencrypted HTTP or FTP can expose passwords.
+শুধু নিজের ডিভাইসের ট্রাফিক ধরুন।~Capture only your own traffic.
+HTTPS, SSH, SFTP ব্যবহার করুন।~Use HTTPS, SSH and SFTP.
+
+4|MITM · Spoofing
+মাঝখানে বসে যোগাযোগ দেখা বা বদলানো।~Intercepting or altering traffic.
+ARP বা DNS spoofing-এ আক্রমণকারী নিজেকে আসল গেটওয়ে বা সার্ভার বলে দেখায়।~ARP or DNS spoofing impersonates the gateway or server.
+ধারণা বুঝতে ল্যাবের recorded capture বিশ্লেষণ করুন।~Study a recorded lab capture.
+Certificate সতর্কতা উপেক্ষা নয়; switch-এ Dynamic ARP Inspection।~Heed certificate warnings; enable Dynamic ARP Inspection.
+
+4|DoS · DDoS
+সেবা অচল করার আক্রমণ।~Making a service unavailable.
+বিপুল অনুরোধ দিয়ে ব্যান্ডউইথ বা সার্ভারের ক্ষমতা শেষ করা হয়; DDoS বহু উৎস থেকে আসে। অনুমতি ছাড়া load পাঠানো অপরাধ।~Floods exhaust bandwidth or servers; DDoS uses many sources.
+লগে অস্বাভাবিক ট্রাফিকের ধরন চিনুন।~Recognise abnormal traffic in logs.
+CDN, rate limiting ও ISP-র সুরক্ষা সেবা।~Use a CDN, rate limits and provider protection.
+
+4|Firewall · IDS/IPS · VPN
+নেটওয়ার্কের পাহারা।~Network guards.
+Firewall নিয়মে ট্রাফিক আটকায়, IDS সন্দেহ জানায়, IPS আটকায়, VPN পথ এনক্রিপ্ট করে। VPN আপনাকে সম্পূর্ণ বেনামি করে না।~Firewalls filter, IDS alerts, IPS blocks, VPNs encrypt the path but do not make you anonymous.
+ufw দিয়ে নিজের VM-এ নিয়ম বানান।~Write ufw rules on your VM.
+Default deny, দরকারমতো allow।~Deny by default.
+
+4|Reconnaissance ও Enumeration~Recon and enumeration
+টেস্টের আগে তথ্য সংগ্রহ।~Gathering facts before testing.
+Passive recon টার্গেটে সরাসরি কিছু পাঠায় না (DNS রেকর্ড, certificate log)। Active recon অনুরোধ পাঠায়। Enumeration সার্ভিস, ইউজার ও ফোল্ডার তালিকা করে।~Passive recon avoids direct contact; active recon and enumeration query the target.
+নিজের ডোমেইনের DNS রেকর্ড তালিকা করুন।~List your domain's DNS records.
+অনুমোদিত scope-এর ভেতরে থাকুন; অপ্রয়োজনীয় তথ্য প্রকাশ বন্ধ।~Stay in scope; expose less.
+
+4|Email Security: SPF, DKIM, DMARC~Email security
+ভুয়া প্রেরক ঠেকানো।~Stopping spoofed senders.
+SPF বলে কোন সার্ভার মেইল পাঠাতে পারে, DKIM সই যোগ করে, DMARC ব্যর্থ হলে কী হবে বলে।~SPF lists senders, DKIM signs, DMARC sets policy.
+নিজের ডোমেইনের TXT রেকর্ড দেখুন।~Check your TXT records.
+DMARC ধাপে ধাপে reject পর্যন্ত নিন।~Move DMARC gradually to reject.
+
+5|OWASP Top 10:2025
+ওয়েব অ্যাপের প্রধান দশ ঝুঁকি।~The ten main web app risks.
+A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging & Alerting Failures, A10 Mishandling of Exceptional Conditions।~A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging & Alerting Failures, A10 Mishandling of Exceptional Conditions.
+Juice Shop-এ প্রতিটি শ্রেণি চিনুন।~Identify each in Juice Shop.
+ডিজাইন, কোড রিভিউ ও টেস্টে তালিকাটি ব্যবহার করুন।~Use it in design, review and testing.
+
+5|Broken Access Control · IDOR
+অন্যের তথ্য বা কাজে প্রবেশ।~Reaching others' data or actions.
+ইউজার লগইন থাকলেও সার্ভার যাচাই না করলে ID বদলে অন্যের রেকর্ড দেখা যেতে পারে।~If the server skips ownership checks, changing an ID exposes another record.
+PortSwigger access control ল্যাব করুন।~Do PortSwigger access control labs.
+প্রতিটি অনুরোধে সার্ভারে অনুমতি যাচাই; default deny।~Check permission server-side on every request.
+
+5|SQL Injection
+ইনপুট দিয়ে কুয়েরি বদলে যাওয়া।~Input changes a database query.
+ইউজারের লেখা সরাসরি SQL-এ জুড়লে ডেটাবেস সেটাকে নির্দেশ ভাবতে পারে; তথ্য ফাঁস বা বদল হতে পারে।~Concatenated input can be run as SQL, leaking or altering data.
+ল্যাবে দুর্বল কোডটি parameterized query দিয়ে ঠিক করুন।~Fix vulnerable lab code with parameters.
+db.execute("SELECT * FROM u WHERE id=?", (uid,)); কম-অনুমতির DB অ্যাকাউন্ট।~Use parameterized queries and a low-privilege DB account.
+
+5|XSS
+পেজে আক্রমণকারীর স্ক্রিপ্ট চলা।~Attacker script runs in the page.
+তিন ধরন: Stored, Reflected, DOM-based। ভিকটিমের সেশনে কাজ করা বা ভুয়া ফর্ম দেখানো সম্ভব।~Stored, reflected and DOM-based; it can act as the victim.
+ল্যাবে innerHTML বদলে textContent করে পার্থক্য দেখুন।~Compare innerHTML with textContent.
+Output encoding, CSP, HttpOnly cookie।~Encode output, use CSP and HttpOnly.
+
+5|CSRF
+ভিকটিমের অজান্তে অনুরোধ।~Unwanted requests as the victim.
+লগইন থাকা ব্রাউজারকে দিয়ে অন্য সাইট থেকে কাজ করানো হয়।~Another site makes a logged-in browser act.
+ল্যাবে অনুরোধে token আছে কিনা দেখুন।~Check lab requests for a token.
+CSRF token, SameSite cookie, সংবেদনশীল কাজে পুনঃযাচাই।~CSRF tokens, SameSite cookies, re-authentication.
+
+5|SSRF
+সার্ভারকে দিয়ে ভেতরের অনুরোধ।~Making the server call internal targets.
+URL গ্রহণকারী ফিচার ভেতরের সার্ভিস বা cloud metadata-তে পৌঁছে দিতে পারে।~URL fetch features can reach internal services or cloud metadata.
+PortSwigger SSRF ল্যাব।~PortSwigger SSRF labs.
+অনুমোদিত গন্তব্যের তালিকা, ভেতরের ঠিকানা ব্লক।~Allow-list destinations and block internal ranges.
+
+5|File Upload · Path Traversal
+ফাইল নিয়ে দুর্বলতা।~File handling flaws.
+যাচাই না থাকলে ক্ষতিকর ফাইল আপলোড বা ../ দিয়ে অন্য ফোল্ডারের ফাইল পড়া যেতে পারে।~Unchecked uploads or ../ paths can run code or read other files.
+ল্যাবে extension ও content type যাচাই পরীক্ষা করুন।~Test validation in a lab.
+নতুন নাম দিন, web root-এর বাইরে রাখুন, ধরন ও আকার যাচাই।~Rename, store outside web root, validate type and size.
+
+5|Authentication · Session
+লগইন ও সেশনের ভুল।~Login and session mistakes.
+দুর্বল পাসওয়ার্ড, সীমাহীন চেষ্টা, অনুমানযোগ্য session ID বা logout-এ সেশন বাতিল না হওয়া।~Weak passwords, unlimited tries, guessable or never-expiring sessions.
+নিজের অ্যাপে logout-এর পর cookie কাজ করে কিনা দেখুন।~Check your app's cookie after logout.
+MFA, rate limit, Secure+HttpOnly cookie।~MFA, rate limits, secure cookies.
+
+5|API Security
+অ্যাপের পেছনের দরজা।~The back door of apps.
+অবজেক্ট-স্তরের অনুমতি না থাকা, অতিরিক্ত তথ্য ফেরত, সীমা না থাকা সাধারণ সমস্যা। আলাদা OWASP API Top 10 আছে।~Missing object checks, excess data and no limits are common; see OWASP API Top 10.
+Postman-এ নিজের API-র উত্তর পরীক্ষা করুন।~Inspect your own API responses.
+প্রতি endpoint-এ অনুমতি, schema যাচাই, rate limit।~Authorise, validate and limit every endpoint.
+
+5|Burp Suite · OWASP ZAP
+ওয়েব অনুরোধ দেখা ও বোঝা।~Inspect web requests.
+Proxy দিয়ে ব্রাউজারের request-response দেখা যায়। ZAP ফ্রি ও open source।~A proxy shows requests and responses; ZAP is free and open source.
+নিজের ল্যাব অ্যাপে লগইন request পড়ুন।~Read a login request in your lab.
+অনুমতি ছাড়া active scan নয়।~No active scans without permission.
+
+5|Command Injection~Command injection
+ইনপুট সিস্টেম কমান্ড হয়ে যাওয়া।~Input run as a system command.
+অ্যাপ ইউজারের লেখা shell কমান্ডে জুড়লে বাড়তি কমান্ড চলতে পারে।~Joining input into a shell string is dangerous.
+ল্যাবে কোডটি নিরাপদ API দিয়ে ঠিক করুন।~Fix lab code with a safe API.
+shell এড়ান, argument তালিকা ও allowlist ব্যবহার করুন।~Avoid the shell; use argument lists and allowlists.
+
+5|XXE · SSTI · Deserialization~XXE, SSTI, deserialization
+ডেটা যখন নির্দেশ হয়ে যায়।~Data treated as instructions.
+XXE: XML parser বাইরের entity পড়ে। SSTI: ইনপুট server template হিসেবে চলে। Insecure deserialization: অবিশ্বস্ত object পুনর্গঠনে কোড চলতে পারে।~Unsafe XML parsing, template rendering and object loading.
+PortSwigger-এর সংশ্লিষ্ট ল্যাব করুন।~Do the matching PortSwigger labs.
+External entity বন্ধ, ইনপুট template নয়, JSON ও schema।~Disable entities; use JSON with schemas.
+
+5|Business Logic ও Race Condition~Logic flaws and race conditions
+নিয়মের ফাঁক।~Gaps in the rules.
+ঋণাত্মক পরিমাণ, ধাপ বাদ দেওয়া, বা একই কুপন একসাথে দুবার ব্যবহার। Scanner সাধারণত এগুলো ধরে না।~Negative amounts, skipped steps, double use of a coupon.
+নিজের অ্যাপের checkout নিয়মগুলো লিখুন।~Write down your checkout rules.
+সার্ভারে নিয়ম যাচাই, transaction ও lock।~Server checks, transactions, locks.
+
+5|Clickjacking ও Open Redirect~Clickjacking and open redirect
+ক্লিক ও গন্তব্য নিয়ে প্রতারণা।~Tricking clicks and destinations.
+Clickjacking অদৃশ্য frame-এ ক্লিক করায়। Open redirect বিশ্বস্ত ডোমেইন থেকে অন্য সাইটে পাঠায়।~Hidden frames steal clicks; open redirects forward to other sites.
+নিজের সাইটে frame-ancestors আছে কিনা দেখুন।~Check for frame-ancestors.
+CSP frame-ancestors; redirect allowlist।~Use CSP and redirect allowlists.
+
+6|Hash · Encryption · Encoding
+তিনটি আলাদা।~Three different things.
+Encoding (Base64) গোপন করে না। Encryption চাবি দিয়ে খোলা যায়। Hash একমুখী। AES symmetric; RSA ও ECC asymmetric।~Encoding hides nothing, encryption is reversible with a key, hashing is one-way. AES is symmetric; RSA and ECC asymmetric.
+sha256sum file দিয়ে ডাউনলোড মেলান।~Verify a download with sha256sum.
+নিজে অ্যালগরিদম বানাবেন না; MD5 ও SHA-1 বাদ।~Don't invent crypto; drop MD5 and SHA-1.
+
+6|Digital Signature · PKI
+পরিচয় ও অখণ্ডতার প্রমাণ।~Proof of origin and integrity.
+Private key দিয়ে সই, public key দিয়ে যাচাই। Certificate Authority ডোমেইনের public key প্রত্যয়ন করে।~Sign with a private key, verify with the public one; CAs certify domain keys.
+ব্রাউজারে একটি সাইটের certificate দেখুন।~Inspect a site certificate.
+Private key গোপন রাখুন; মেয়াদ নজরে রাখুন।~Protect keys and watch expiry.
+
+6|Password আক্রমণ ও সুরক্ষা~Password attacks and defence
+অনুমান, পুনর্ব্যবহার, spraying।~Guessing, reuse and spraying.
+Brute force সব চেষ্টা করে, dictionary তালিকা থেকে, credential stuffing ফাঁস হওয়া পাসওয়ার্ড অন্য সাইটে, spraying অনেক অ্যাকাউন্টে অল্প কিছু পাসওয়ার্ড।~Brute force, dictionary, credential stuffing and spraying.
+পাসওয়ার্ড ম্যানেজার দিয়ে নিজের পুরোনো পাসওয়ার্ড বদলান।~Replace your reused passwords with a manager.
+লম্বা অনন্য পাসফ্রেজ, MFA/passkey; সার্ভারে Argon2 বা bcrypt।~Long unique passphrases, MFA or passkeys; Argon2 or bcrypt server-side.
+
+6|TOTP ও Passkey~TOTP and passkeys
+শক্তিশালী লগইন।~Stronger sign-in.
+TOTP সময়ভিত্তিক কোড, যা ফিশিং করে নেওয়া সম্ভব। Passkey (WebAuthn) ডোমেইনের সাথে বাঁধা key, তাই ফিশিং-প্রতিরোধী।~TOTP can be phished; passkeys are bound to the domain.
+নিজের একটি অ্যাকাউন্টে passkey চালু করুন।~Enable a passkey.
+Recovery code নিরাপদে রাখুন।~Store recovery codes safely.
+
+7|Phishing · Social Engineering
+মানুষকে ঠকিয়ে তথ্য নেওয়া।~Tricking people.
+Email phishing, লক্ষ্যভিত্তিক spear phishing, SMS-এ smishing, ফোনে vishing, ভুয়া QR। তাড়া, ভয় বা লোভ প্রধান সংকেত। AI দিয়ে কণ্ঠ ও ভিডিও নকলও হয়।~Email, targeted, SMS, voice and QR phishing; urgency, fear and greed are signals. AI can fake voices and video.
+পুরোনো সন্দেহজনক বার্তার ডোমেইন ও ভাষা বিশ্লেষণ করুন, লিংকে না ঢুকে।~Analyse an old suspicious message without clicking.
+OTP কাউকে নয়; পরিচিত নম্বরে ফিরতি ফোনে যাচাই।~Never share OTPs; call back on a known number.
+
+7|Malware-এর ধরন~Malware types
+ক্ষতিকর সফটওয়্যার চেনা।~Recognising malicious software.
+Virus ফাইলে লেগে ছড়ায়, Worm নিজে ছড়ায়, Trojan ভালো সেজে ঢোকে, Spyware/Keylogger নজরদারি করে, Rootkit লুকিয়ে থাকে, Botnet দূর থেকে নিয়ন্ত্রিত।~Viruses, worms, trojans, spyware, rootkits and botnets.
+VirusTotal-এ ফাইলের hash খুঁজুন; গোপন ফাইল আপলোড নয়।~Search hashes on VirusTotal; don't upload private files.
+আপডেট, বিশ্বস্ত উৎস, endpoint protection।~Update, use trusted sources and endpoint protection.
+
+7|Ransomware
+ফাইল আটকে মুক্তিপণ।~Files locked for ransom.
+ফাইল এনক্রিপ্ট করে, অনেক সময় চুরি করে ফাঁসের হুমকিও দেয়। প্রবেশ সাধারণত phishing, দুর্বল RDP বা প্যাচহীন সফটওয়্যারে।~Encrypts and often steals data; enters via phishing, weak RDP or unpatched software.
+ব্যাকআপ থেকে সত্যিই ফাইল ফেরানো যায় কিনা পরীক্ষা করুন।~Test that your backup restores.
+3-2-1 ব্যাকআপ (৩ কপি, ২ মাধ্যম, ১টি আলাদা জায়গায়)।~3-2-1 backups.
+
+7|OSINT ও Digital Footprint~OSINT and digital footprint
+প্রকাশ্য তথ্য থেকে কী জানা যায়।~What public data reveals.
+ওয়েবসাইট, সোশ্যাল প্রোফাইল, ছবির মেটাডেটা থেকে তথ্য মেলে। অন্য ব্যক্তিকে অনুসরণ বা তার প্রোফাইল বানানো এথিক্যাল নয়।~Sites, profiles and metadata leak details. Profiling individuals is not ethical.
+শুধু নিজের নাম ও ইমেইল খুঁজে কী প্রকাশ্য আছে দেখুন।~Search only your own footprint.
+অপ্রয়োজনীয় তথ্য সরান, ছবির location বন্ধ।~Remove excess data and photo location.
+
+8|Wi-Fi Security
+তারবিহীন নেটওয়ার্ক রক্ষা।~Protecting wireless.
+WEP ও পুরোনো WPA ভাঙা; WPA2-AES বা WPA3 ব্যবহার করুন। Evil twin একই নামের ভুয়া hotspot।~Avoid WEP and old WPA; use WPA2-AES or WPA3. Evil twins copy network names.
+নিজের রাউটারের সেটিং পরীক্ষা করুন।~Audit your own router.
+WPS বন্ধ, অ্যাডমিন পাসওয়ার্ড বদল, firmware আপডেট, guest network।~Disable WPS, change admin password, update, use guest Wi-Fi.
+
+8|Mobile Security
+Android ও iOS।~Android and iOS.
+ঝুঁকি: ভুয়া অ্যাপ, অতিরিক্ত permission, অনিরাপদ স্টোরেজ, SIM swap। OWASP MASVS মানদণ্ড।~Fake apps, excess permissions, insecure storage, SIM swap; see OWASP MASVS.
+নিজের অ্যাপে token কোথায় রাখা হয় দেখুন।~Check where your app stores tokens.
+অফিসিয়াল স্টোর, আপডেট, স্ক্রিন লক, SIM PIN।~Official stores, updates, screen lock, SIM PIN.
+
+8|IoT ও Hardware~IoT and hardware
+ক্যামেরা, রাউটার, স্মার্ট ডিভাইস।~Cameras, routers, smart devices.
+ডিফল্ট পাসওয়ার্ড, পুরোনো firmware, খোলা Telnet ও debug পোর্ট (UART, JTAG) সাধারণ দুর্বলতা।~Default passwords, old firmware, open Telnet and debug ports.
+নিজের বোর্ডের (ESP32) serial log দেখুন।~Read your own ESP32 serial log.
+পাসওয়ার্ড বদল, UPnP বন্ধ, আলাদা নেটওয়ার্ক।~Change defaults, disable UPnP, segment.
+
+8|Physical Security
+হাতে পেলে অনেক সুরক্ষা ভাঙে।~Physical access defeats much.
+অনুসরণ করে ঢোকা (tailgating), খোলা স্ক্রিন, অচেনা USB ঝুঁকি।~Tailgating, unlocked screens and unknown USB drives.
+নিজের ডেস্কের চেকলিস্ট বানান।~Make a desk checklist.
+Disk encryption, স্ক্রিন লক, অচেনা USB না লাগানো।~Encrypt disks, lock screens, avoid unknown USB.
+
+8|Bluetooth · RFID · NFC~Bluetooth, RFID, NFC
+কাছাকাছি দূরত্বের বেতার।~Short-range wireless.
+পুরোনো pairing ও সহজে নকল হওয়া access card ঝুঁকি।~Old pairing modes and cloneable cards are risks.
+ব্যবহার না করা paired ডিভাইস মুছুন।~Remove unused pairings.
+আপডেট, এনক্রিপ্টেড আধুনিক কার্ড।~Update and use encrypted cards.
+
+8|OT ও ICS Security~OT and ICS security
+কারখানা ও বিদ্যুতের নিয়ন্ত্রণ ব্যবস্থা।~Industrial control systems.
+PLC ও SCADA বাস্তব যন্ত্র চালায়; Modbus-এর মতো পুরোনো প্রোটোকলে প্রমাণীকরণ নেই। এখানে ভুল টেস্টে শারীরিক ক্ষতি হতে পারে।~PLCs run machines; old protocols lack authentication.
+শুধু সিমুলেটরে শিখুন।~Learn on simulators only.
+নেটওয়ার্ক আলাদা রাখুন; চালু সিস্টেমে স্ক্যান নয়।~Segment; never scan live plants.
+
+9|Cloud Security
+দায়িত্ব ভাগাভাগি।~Shared responsibility.
+Provider অবকাঠামো রক্ষা করে; অ্যাকাউন্ট, ডেটা ও কনফিগ প্রায়ই আপনার দায়িত্ব। খোলা storage, ফাঁস key ও বেশি IAM অনুমতি বড় ঝুঁকি।~The provider secures infrastructure; you often own accounts, data and config.
+নিজের ফ্রি অ্যাকাউন্টে IAM ও public access দেখুন; বিল সতর্কতা দিন।~Review IAM and public access; set billing alerts.
+MFA, least privilege, audit log, secret manager।~MFA, least privilege, audit logs, secret manager.
+
+9|Containers · DevSecOps
+Docker ও পাইপলাইন।~Docker and pipelines.
+পুরোনো image, root হিসেবে চালানো, কোডে secret ও দূষিত dependency ঝুঁকি। SAST কোড, DAST চলমান অ্যাপ, SCA লাইব্রেরি পরীক্ষা করে।~Old images, root containers, leaked secrets, bad dependencies. SAST, DAST and SCA test code, apps and libraries.
+নিজের প্রজেক্টে npm audit চালান।~Run npm audit on your project.
+Lockfile, secret scanning, non-root।~Lockfiles, secret scanning, non-root.
+
+9|Active Directory
+অফিস নেটওয়ার্কের পরিচয় ব্যবস্থা।~Office network identity.
+Domain Controller ইউজার ও গ্রুপ সামলায়; Kerberos প্রমাণীকরণ করে। বেশি অনুমতি ও দুর্বল service account থেকে পুরো domain ঝুঁকিতে পড়ে।~Domain controllers manage users; Kerberos authenticates. Over-privilege and weak service accounts endanger the domain.
+পরীক্ষামূলক Windows Server VM-এ OU ও Group Policy বানান।~Build OUs and policies on a lab server.
+Admin tier আলাদা, LAPS, লম্বা service password, নজরদারি।~Tier admins, use LAPS, long service passwords, monitoring.
+
+9|AI Security
+AI অ্যাপের নতুন ঝুঁকি।~New risks in AI apps.
+Prompt injection, সংবেদনশীল তথ্য ফাঁস, AI-কে অতিরিক্ত ক্ষমতা দেওয়া। OWASP-এর LLM Top 10 পড়ুন।~Prompt injection, data leaks, excessive agency; see OWASP LLM Top 10.
+নিজের চ্যাটবটে নিয়ম ভাঙানোর চেষ্টা নথিভুক্ত করুন।~Test your own chatbot and record failures.
+AI-র output বিশ্বাস নয়, যাচাই; বিপজ্জনক কাজে মানুষের অনুমোদন।~Treat output as untrusted; require approval.
+
+9|Kubernetes ও Supply Chain~Kubernetes and supply chain
+ক্লাস্টার ও নির্ভরতার ঝুঁকি।~Cluster and dependency risk.
+খোলা API, বেশি RBAC অনুমতি, দূষিত package বা build pipeline থেকে আক্রমণ আসে। SBOM উপাদানের তালিকা।~Open APIs, broad RBAC and poisoned packages; an SBOM lists components.
+নিজের প্রজেক্টের dependency তালিকা করুন।~List your dependencies.
+least privilege, সই করা image, version pin।~Least privilege, signed images, pinned versions.
+
+10|অনুমতি ও Scope~Authorisation and scope
+টেস্টের আগে চুক্তি।~Agreement before testing.
+কোন IP ও ডোমেইন, কখন, কী নিষিদ্ধ, ডেটা কীভাবে রাখা হবে, জরুরি যোগাযোগ। Black box তথ্য ছাড়া, grey box আংশিক, white box পূর্ণ তথ্যে।~Targets, timing, exclusions, data handling, contacts. Black, grey or white box.
+একটি নমুনা scope document লিখুন।~Draft a sample scope document.
+Scope-এর বাইরে কিছু পেলে থামুন ও জানান।~Stop and report if you leave scope.
+
+10|Pentest-এর ধাপ~Pentest phases
+পরিকল্পনা থেকে পুনঃপরীক্ষা।~Planning to retest.
+১. অনুমতি ২. তথ্য সংগ্রহ ৩. স্ক্যান ৪. দুর্বলতা যাচাই ৫. নিয়ন্ত্রিত প্রভাব প্রমাণ ৬. পরিষ্কার করা ৭. রিপোর্ট ৮. পুনঃপরীক্ষা। মানদণ্ড: PTES, OWASP WSTG, NIST SP 800-115।~Authorise, recon, scan, verify, prove impact safely, clean up, report, retest.
+একটি ল্যাব মেশিনে ধাপগুলো নোট করুন।~Log each phase on a lab box.
+আসল ডেটা কপি নয়; ন্যূনতম প্রমাণই যথেষ্ট।~Take minimal evidence only.
+
+10|Vulnerability Assessment
+দুর্বলতার তালিকা ও অগ্রাধিকার।~Find and rank flaws.
+VA বিস্তৃতভাবে খোঁজে; pentest প্রভাব যাচাই করে। Scanner false positive দিতে পারে। টুল: OpenVAS, Nessus, Nikto।~VA is broad; pentests verify impact. Scanners give false positives.
+নিজের VM স্ক্যান করে হাতে যাচাই করুন।~Scan your VM and verify by hand.
+নিয়মিত স্ক্যান ও patch management।~Scan and patch regularly.
+
+10|রিপোর্ট লেখা~Report writing
+হ্যাকারের সবচেয়ে দামি দক্ষতা।~A most valuable skill.
+Executive summary, scope, প্রতিটি সমস্যার শিরোনাম, তীব্রতা, প্রমাণ, পুনরুৎপাদনের ধাপ, প্রভাব ও প্রতিকার।~Summary, scope, then each finding with severity, evidence, steps, impact and fix.
+একটি ল্যাব ফলাফল দিয়ে এক পাতার রিপোর্ট লিখুন।~Write a one-page lab report.
+রিপোর্ট এনক্রিপ্ট করে পাঠান।~Send reports encrypted.
+
+10|Exploitation ও Metasploit~Exploitation and Metasploit
+দুর্বলতা নিয়ন্ত্রিতভাবে প্রমাণ।~Controlled proof of a flaw.
+Exploit দুর্বলতা কাজে লাগায়, payload এরপর কী হবে ঠিক করে। Metasploit এগুলোর framework।~An exploit triggers the flaw; a payload is what runs after.
+শুধু নিজের দুর্বল VM-এ অনুশীলন।~Use only your vulnerable VM.
+অনুমতি ছাড়া নয়; সেবা ভাঙার ঝুঁকি আগে জানান।~Get permission and warn of disruption.
+
+10|Post-Exploitation ও Lateral Movement~Post-exploitation
+প্রবেশের পরের প্রভাব যাচাই।~Measuring impact after access.
+আক্রমণকারী ক্ষমতা বাড়ায়, অন্য মেশিনে যায়, টিকে থাকার চেষ্টা করে। Pentester scope মেনে ন্যূনতম প্রমাণ নেন।~Attackers escalate, move and persist; testers take minimal proof.
+MITRE ATT&CK-এর tactic গুলো পড়ুন।~Read ATT&CK tactics.
+Segmentation, MFA; টেস্ট শেষে সব পরিষ্কার।~Segment, use MFA, clean up.
+
+11|SOC · SIEM · Logging
+নজরদারি ও সতর্কতা।~Monitoring and alerting.
+SIEM বিভিন্ন লগ এক জায়গায় এনে সন্দেহজনক ঘটনা ধরে। EDR ডিভাইস নজরে রাখে। IoC হলো আক্রমণের চিহ্ন। টুল: Wazuh, Splunk।~SIEM correlates logs, EDR watches devices, IoCs mark attacks.
+Wazuh ল্যাবে ব্যর্থ লগইনের alert দেখুন।~Trigger a failed-login alert in Wazuh.
+সময় সিঙ্ক ও লগ আলাদা নিরাপদ স্থানে।~Sync clocks and protect logs.
+
+11|Incident Response
+আক্রান্ত হলে কী করবেন।~What to do when hit.
+প্রস্তুতি, শনাক্ত, আটকানো, নির্মূল, পুনরুদ্ধার, শিক্ষা। আক্রান্ত ডিভাইস নেটওয়ার্ক থেকে আলাদা করুন; তাড়াহুড়ো করে প্রমাণ মুছবেন না।~Prepare, detect, contain, eradicate, recover, learn. Isolate without destroying evidence.
+"অ্যাকাউন্ট হ্যাক হলে" নিজের চেকলিস্ট লিখুন।~Write a hacked-account checklist.
+পরিষ্কার ডিভাইস থেকে পাসওয়ার্ড বদল, সব সেশন logout।~Change passwords from a clean device and end sessions.
+
+11|Digital Forensics
+প্রমাণ সংরক্ষণ ও বিশ্লেষণ।~Preserve and analyse evidence.
+মূল ডিস্কের বদলে কপিতে কাজ, hash দিয়ে অখণ্ডতা, chain of custody নথি। টুল: Autopsy, Volatility।~Work on copies, hash them, keep chain of custody.
+নিজের USB-র image করে hash মেলান।~Image your own USB and compare hashes.
+আইনি ঘটনায় প্রশিক্ষিত লোক ডাকুন।~Use trained examiners for legal cases.
+
+11|Reverse Engineering · CTF
+প্রোগ্রাম ভেঙে বোঝা ও প্রতিযোগিতা।~Understanding binaries and competing.
+Ghidra দিয়ে বাইনারি পড়া যায়। CTF-এর বিভাগ: web, crypto, forensics, reversing, pwn।~Ghidra reads binaries; CTFs cover web, crypto, forensics, reversing, pwn.
+picoCTF-এ নিজের লেখা ছোট C প্রোগ্রাম ও সহজ চ্যালেঞ্জ।~Try picoCTF and your own small C program.
+অচেনা নমুনা আসল মেশিনে চালাবেন না।~Never run unknown samples on your real machine.
+
+11|System Hardening ও Backup~Hardening and backup
+আক্রমণের জায়গা কমানো।~Shrinking the attack surface.
+অপ্রয়োজনীয় সার্ভিস বন্ধ, ডিফল্ট পাসওয়ার্ড বদল, CIS Benchmark অনুসরণ, আলাদা ব্যাকআপ।~Disable extras, change defaults, follow CIS Benchmarks, back up.
+নিজের VM-এর hardening তালিকা বানান।~Write a hardening list.
+ব্যাকআপ ফিরিয়ে পরীক্ষা করুন।~Test restores.
+
+11|Threat Intelligence ও Hunting~Threat intelligence and hunting
+আগে থেকে খোঁজা।~Looking before alerts.
+Intelligence আক্রমণকারীর কৌশল ও IoC দেয়। Hunting অনুমান ধরে log-এ লুকানো কার্যকলাপ খোঁজে।~Intel gives tactics and indicators; hunting tests a hypothesis.
+ল্যাব log-এ একটি অনুমান যাচাই করুন।~Test one hypothesis in lab logs.
+উৎস যাচাই করুন।~Verify sources.
+
+12|VirtualBox ল্যাব~VirtualBox lab
+নিরাপদ নিজের খেলার মাঠ।~Your own safe playground.
+একটি Kali বা Ubuntu VM ও একটি ইচ্ছাকৃত দুর্বল VM।~One Kali or Ubuntu VM plus a deliberately vulnerable one.
+Host-only নেটওয়ার্ক ব্যবহার করুন।~Use host-only networking.
+দুর্বল VM কখনো ইন্টারনেটে খোলা নয়।~Never expose vulnerable VMs.
+
+12|TryHackMe · Hack The Box
+গাইডেড ও চ্যালেঞ্জ ল্যাব।~Guided and challenge labs.
+TryHackMe নতুনদের জন্য; Hack The Box তুলনামূলক কঠিন।~TryHackMe suits beginners; Hack The Box is harder.
+সপ্তাহে ২–৩টি রুম।~Two or three rooms a week.
+প্ল্যাটফর্মের নিয়ম মানুন।~Follow platform rules.
+
+12|PortSwigger Academy
+ফ্রি ওয়েব সিকিউরিটি ল্যাব।~Free web security labs.
+তত্ত্ব ও ল্যাব একসাথে, সহজ থেকে কঠিন।~Theory with graded labs.
+SQLi, access control, XSS দিয়ে শুরু।~Start with SQLi, access control, XSS.
+সমাধান দেখার আগে নিজে চেষ্টা।~Try before reading solutions.
+
+12|OverTheWire · Juice Shop · DVWA
+অনুশীলনের ক্লাসিক।~Practice classics.
+Bandit-এ Linux; Juice Shop ও DVWA ইচ্ছাকৃত দুর্বল অ্যাপ।~Bandit teaches Linux; the others are vulnerable apps.
+Juice Shop নিজের কম্পিউটারে Docker-এ।~Run Juice Shop locally.
+শুধু localhost-এ রাখুন।~Keep it on localhost.
+
+12|Termux · Kali · Parrot
+অনুশীলনের পরিবেশ।~Practice environments.
+Termux Android টার্মিনাল (F-Droid থেকে নিন)। Kali ও Parrot সিকিউরিটি distro। Metasploit একটি exploitation framework, শুধু ল্যাবে।~Termux (from F-Droid), Kali, Parrot; Metasploit is for labs only.
+pkg install python git দিয়ে শুরু।~pkg install python git.
+অচেনা "hacking tool" স্ক্রিপ্ট চালাবেন না।~Don't run random hacking scripts.
+
+13|ধারণা বোঝার প্রম্পট~Concept prompt
+নতুন বিষয় সহজে।~Learn a topic simply.
+আমি নতুন। [বিষয়] সহজ বাংলায় উদাহরণ দিয়ে বোঝাও, প্রতিকারসহ, শেষে ৩টা প্রশ্ন করো।~I am a beginner. Explain [topic] with an example and defences, then ask 3 questions.
+[বিষয়] বদলে ব্যবহার করুন।~Replace [topic].
+AI-র উত্তর অফিসিয়াল উৎসে মেলান।~Verify against official sources.
+
+13|কমান্ড শেখার প্রম্পট~Command prompt
+প্রতিটি অংশ বোঝা।~Understand each part.
+[কমান্ড] এর প্রতিটা অংশ কী করে বলো। আমার নিজের ল্যাবে অনুশীলনের কাজ দাও।~Explain each part of [command] and give me a task for my own lab.
+কপি করে পূরণ করুন।~Copy and fill in.
+না বুঝে কমান্ড চালাবেন না।~Don't run what you don't understand.
+
+13|ল্যাবে আটকে গেলে~When stuck
+শুধু ইঙ্গিত চান।~Ask for a hint.
+আমি [ল্যাবের নাম]-এ অনুশীলন করছি। উত্তর না বলে শুধু পরের ইঙ্গিত দাও। আমি করেছি: [ধাপ]।~I am practising on [lab]. Give only a hint. I tried: [steps].
+নিজের চেষ্টা লিখুন।~Describe attempts.
+আসল flag বা গোপন তথ্য দেবেন না।~Don't paste secrets.
+
+13|কোড রিভিউ প্রম্পট~Code review prompt
+নিজের কোড নিরাপদ করা।~Secure your own code.
+আমার নিজের এই কোডে নিরাপত্তা দুর্বলতা খুঁজে ঠিক করার উপায় দেখাও: [কোড]~Review my own code for weaknesses and show fixes: [code]
+ছোট অংশে দিন।~Send small parts.
+পাসওয়ার্ড ও key মুছে দিন।~Remove secrets.
+
+13|রিপোর্ট প্রম্পট~Report prompt
+ফলাফল গুছানো।~Organise findings.
+আমার অনুমোদিত টেস্টের ফলাফল থেকে রিপোর্ট বানাও: সমস্যা, তীব্রতা, প্রভাব, প্রতিকার। [ফলাফল]~Write a report from my authorised test: issue, severity, impact, fix. [findings]
+প্রমাণ নিজে যাচাই করুন।~Verify evidence yourself.
+গ্রাহকের ডেটা বেনামি করুন।~Anonymise client data.
+
+14|বাংলাদেশের আইন~Bangladesh law
+সাইবার সুরক্ষা আইন, ২০২৬।~Cyber Security (Protection) Act, 2026.
+অননুমোদিত প্রবেশ ও হ্যাকিং শাস্তিযোগ্য অপরাধ। আইনটি ২০২৬ সালে সংশোধিতও হয়েছে, তাই ধারা ও শাস্তি bdlaws.minlaw.gov.bd থেকে সর্বশেষ পাঠ পড়ে নিন বা আইনজীবীর পরামর্শ নিন।~Unauthorised access and hacking are punishable. The law was amended in 2026, so read the current text at bdlaws.minlaw.gov.bd or ask a lawyer.
+সাইবার অপরাধের শিকার হলে প্রমাণ রেখে পুলিশের সাইবার ইউনিটে জানান।~Keep evidence and report to police cyber units.
+"শুধু দেখছিলাম" অনুমতির বিকল্প নয়।~Curiosity is not permission.
+
+14|Bug Bounty · দায়িত্বশীল প্রকাশ~Bug bounty and disclosure
+নিয়ম মেনে দুর্বলতা জানানো।~Report within rules.
+HackerOne, Bugcrowd-এর মতো প্ল্যাটফর্মে scope থাকে। গোপনে মালিককে জানান, ঠিক করার সময় দিন।~Platforms define scope; report privately and allow time to fix.
+পুরস্কারপ্রাপ্ত প্রকাশ্য রিপোর্ট পড়ুন।~Read disclosed reports.
+অন্যের ডেটা নয়, সেবা ব্যাহত নয়।~No others' data, no disruption.
+
+14|ক্যারিয়ার পথ~Career paths
+কোন কাজ করবেন।~Possible roles.
+SOC Analyst, Penetration Tester, AppSec Engineer, Cloud Security, Incident Responder, Forensic Analyst, GRC।~SOC analyst, pentester, AppSec, cloud, IR, forensics, GRC.
+SOC বা IT support প্রবেশের ভালো পথ।~SOC or IT support is a good entry.
+ইংরেজি ও যোগাযোগ দক্ষতাও গড়ুন।~Build communication skills.
+
+14|সার্টিফিকেট~Certifications
+ধাপে ধাপে।~Step by step.
+শুরুতে CompTIA Security+ বা ISC2 CC; এরপর eJPT, PNPT; পরে OSCP। ফি ও শর্ত অফিসিয়াল সাইটে দেখুন।~Security+ or ISC2 CC, then eJPT or PNPT, later OSCP. Check official fees.
+সার্টিফিকেটের syllabus দিয়ে পড়া সাজান।~Plan study from the syllabus.
+সার্টিফিকেটের সাথে হাতে-কলমে প্রমাণ রাখুন।~Pair certificates with practical work.
+
+14|GRC ও Standard~Governance, risk, compliance
+নীতি, ঝুঁকি ও মান।~Policy, risk and standards.
+ISO/IEC 27001 নিরাপত্তা ব্যবস্থাপনার মান। NIST CSF 2.0-এর ছয় ভাগ: Govern, Identify, Protect, Detect, Respond, Recover। PCI DSS কার্ড ডেটার জন্য।~ISO 27001, NIST CSF 2.0 and PCI DSS.
+একটি ছোট অফিসের ঝুঁকি তালিকা করুন।~List a small office's risks.
+কাগজে মানা মানেই নিরাপদ নয়।~Compliance is not security.
+
+2|কম্পিউটার কীভাবে কাজ করে~How a computer works
+CPU, মেমোরি, স্টোরেজ ও বুট।~CPU, memory, storage and boot.
+CPU নির্দেশ চালায়, RAM চলমান তথ্য রাখে (বিদ্যুৎ গেলে মুছে যায়), SSD বা HDD স্থায়ীভাবে রাখে।¶বুট: UEFI/BIOS → bootloader → kernel → সার্ভিস → লগইন।¶Kernel হার্ডওয়্যার ও প্রোগ্রামের মাঝখানে থাকে; সাধারণ প্রোগ্রাম user mode-এ চলে।~The CPU runs instructions, RAM holds live data, disks persist it. Boot goes firmware, bootloader, kernel, services, login.
+নিজের কম্পিউটারের CPU, RAM ও ডিস্কের তথ্য বের করুন।~Look up your CPU, RAM and disk details.
+Secure Boot চালু রাখুন, firmware আপডেট করুন।~Keep Secure Boot on and update firmware.
+
+2|সংখ্যা পদ্ধতি ও এনকোডিং~Number systems and encoding
+Binary, Hex, ASCII, UTF-8, Base64।~Binary, hex, ASCII, UTF-8, Base64.
+Binary-তে ০ ও ১; Hex-এ ০–৯ ও A–F। 255 = 11111111 = FF।¶ASCII ইংরেজি অক্ষরের সংখ্যা, UTF-8 বাংলাসহ প্রায় সব ভাষা।¶Base64 ও URL encoding শুধু রূপ বদলায়, গোপন করে না।~255 is 11111111 in binary and FF in hex. UTF-8 covers Bangla. Base64 and URL encoding hide nothing.
+নিজের নাম Base64 করে আবার ফিরিয়ে আনুন।~Encode your name in Base64 and decode it.
+এনকোড করা পাসওয়ার্ডকে নিরাপদ ভাববেন না।~Never treat encoding as protection.
+
+3|Linux ফাইল সিস্টেম ও ইউজার~Linux filesystem and users
+কোন ফোল্ডারে কী থাকে।~What lives where.
+/etc কনফিগ, /var/log লগ, /home ইউজারের ফাইল, /tmp অস্থায়ী, /usr/bin প্রোগ্রাম।¶/etc/passwd-এ অ্যাকাউন্টের তালিকা, /etc/shadow-এ পাসওয়ার্ডের hash (শুধু root পড়তে পারে)।¶root-এর UID 0।~/etc holds config, /var/log logs, /home user files. Password hashes live in /etc/shadow; root is UID 0.
+নিজের VM-এ নতুন ইউজার ও গ্রুপ বানান।~Create a user and group on your VM.
+অব্যবহৃত অ্যাকাউন্ট বন্ধ করুন।~Disable unused accounts.
+
+3|Package, Service ও Cron~Packages, services and cron
+সফটওয়্যার, সার্ভিস ও নির্ধারিত কাজ।~Software, services and scheduled jobs.
+apt দিয়ে সফটওয়্যার ইনস্টল ও আপডেট। systemctl দিয়ে সার্ভিস চালু, বন্ধ ও অবস্থা দেখা। cron নির্দিষ্ট সময়ে কাজ চালায়।¶আক্রমণকারী টিকে থাকতে cron বা অচেনা সার্ভিস যোগ করতে পারে।~apt manages software, systemctl services, cron schedules jobs; attackers may abuse both for persistence.
+systemctl list-units --type=service ও crontab -l দেখুন।~List services and your crontab.
+বিশ্বস্ত repository ব্যবহার করুন; অচেনা কাজ খুঁজে দেখুন।~Use trusted repositories and review unknown jobs.
+
+3|SSH ব্যবহার ও সুরক্ষা~SSH and securing it
+দূর থেকে নিরাপদ লগইন।~Secure remote login.
+SSH যোগাযোগ এনক্রিপ্ট করে। পাসওয়ার্ডের বদলে key জোড়া ভালো: private key নিজের কাছে, public key সার্ভারের authorized_keys ফাইলে।¶প্রথম সংযোগে host fingerprint যাচাই করুন।~SSH encrypts remote access; prefer key pairs and verify the host fingerprint.
+নিজের দুটি VM-এর মধ্যে ssh-keygen দিয়ে key লগইন করুন।~Set up key login between your own VMs.
+root লগইন ও পাসওয়ার্ড লগইন বন্ধ; private key-তে passphrase।~Disable root and password login; protect keys.
+
+18|প্রোগ্রামিং কেন দরকার~Why programming matters
+অন্যের টুল থেকে নিজের দক্ষতায়।~From using tools to real skill.
+কোড বুঝলে দুর্বলতার কারণ ধরা, টুল বানানো ও রিপোর্টে সঠিক প্রতিকার বলা যায়।¶ক্রম: Bash → Python → JavaScript → SQL → কিছুটা C।~Code skills explain flaws, build tools and suggest fixes. Bash, Python, JavaScript, SQL, then some C.
+প্রতিদিন ২০ মিনিট ছোট প্রোগ্রাম লিখুন।~Write a small program daily.
+চালানোর আগে অন্যের কোড পড়ুন।~Read others' code before running it.
+
+18|Bash স্ক্রিপ্টিং~Bash scripting
+টার্মিনালের কাজ স্বয়ংক্রিয়।~Automate the terminal.
+প্রথম লাইন #!/usr/bin/env bash। variable, if, for loop, pipe (|) ও redirect (>, >>) শিখুন।¶set -euo pipefail দিলে ভুল দ্রুত ধরা পড়ে।~Learn variables, conditions, loops, pipes and redirects; use set -euo pipefail.
+একটি ফোল্ডারের তারিখসহ ব্যাকআপ স্ক্রিপ্ট লিখুন।~Write a dated backup script.
+variable-কে quote করুন; অচেনা স্ক্রিপ্ট সরাসরি shell-এ পাইপ নয়।~Quote variables; never pipe unknown scripts into a shell.
+
+18|Python for Security
+নিরাপত্তার কাজে সবচেয়ে জনপ্রিয় ভাষা।~A popular security language.
+ফাইল, list, dictionary, function, exception শিখুন। দরকারি লাইব্রেরি: requests, socket, hashlib, re, json।¶প্রজেক্ট: log analyser, ফাইল অখণ্ডতা যাচাইকারী, নিজের সাইটের header checker।~Learn the basics plus requests, socket, hashlib, re and json. Build defensive tools.
+hashlib দিয়ে ফোল্ডারের ফাইল বদলেছে কিনা ধরুন।~Detect changed files with hashlib.
+virtual environment ব্যবহার করুন; package-এর নাম যাচাই করুন।~Use virtual environments and check package names.
+
+18|JavaScript ও DOM
+ব্রাউজারের ভাষা।~The language of the browser.
+DOM পেজের কাঠামো; script তা পড়তে ও বদলাতে পারে। fetch দিয়ে request যায়।¶ইউজারের লেখা innerHTML-এ বসালে XSS হতে পারে; textContent নিরাপদ।~Scripts read and change the DOM. Untrusted input in innerHTML can cause XSS.
+নিজের অ্যাপে innerHTML কোথায় আছে খুঁজুন।~Find innerHTML in your app.
+গোপন key ব্রাউজারের কোডে রাখবেন না।~Never ship secrets to the browser.
+
+18|C ও মেমোরি~C and memory
+বাইনারি দুর্বলতা বোঝার ভিত্তি।~Basis for binary flaws.
+C-তে প্রোগ্রামার নিজে মেমোরি সামলায়। pointer ঠিকানা রাখে; stack-এ function-এর তথ্য, heap-এ চাওয়া মেমোরি।¶সীমা যাচাই না করলে buffer overflow হয়।~C manages memory manually; missing bounds checks cause overflows.
+ছোট প্রোগ্রাম -Wall -fsanitize=address দিয়ে compile করুন।~Compile with warnings and AddressSanitizer.
+নিরাপদ function, বা Rust-এর মতো memory-safe ভাষা।~Use safe functions or memory-safe languages.
+
+19|ডেটাবেস ও SQL-এর ভিত্তি~Database and SQL basics
+তথ্য কোথায় ও কীভাবে থাকে।~Where data lives.
+Table-এ row ও column; primary key প্রতিটি row চেনায়।¶মূল কমান্ড: SELECT, INSERT, UPDATE, DELETE, WHERE, JOIN।¶NoSQL (যেমন MongoDB) document বা key-value রাখে।~Tables, keys and the core SQL statements; NoSQL stores documents or key-values.
+SQLite-এ ছোট student ডেটাবেস বানান।~Build a small SQLite database.
+WHERE ছাড়া UPDATE বা DELETE চালানোর আগে থামুন।~Check the WHERE clause before changing data.
+
+19|ডেটাবেস সুরক্ষা~Securing databases
+ডেটার শেষ দেয়াল।~The last wall around data.
+ঝুঁকি: ইন্টারনেটে খোলা পোর্ট, ডিফল্ট পাসওয়ার্ড, বেশি অনুমতি, খোলা ব্যাকআপ।¶অ্যাপের জন্য আলাদা কম-অনুমতির অ্যাকাউন্ট দিন; সংবেদনশীল তথ্য এনক্রিপ্ট করুন।~Exposed ports, defaults, excess rights and open backups are the risks.
+নিজের ল্যাবে শুধু-পড়ার অনুমতির ইউজার বানান।~Create a read-only user.
+শুধু অ্যাপ সার্ভার থেকে প্রবেশ, ব্যাকআপ এনক্রিপ্ট।~Restrict access and encrypt backups.
+
+19|NoSQL Injection
+SQL ছাড়াও injection হয়।~Injection without SQL.
+JSON ইনপুটে প্রত্যাশিত লেখার বদলে query operator এলে যাচাই ছাড়া অ্যাপ ভুল ফল দিতে পারে।~Unvalidated objects with query operators can change a query's meaning.
+নিজের ল্যাব API-তে ইনপুটের ধরন যাচাই যোগ করুন।~Add type validation to a lab API.
+schema যাচাই, operator বাতিল, least privilege।~Validate schemas, reject operators.
+
+20|Passive ও Active Recon~Passive and active recon
+টার্গেটে ছোঁয়া হচ্ছে কিনা।~Whether you touch the target.
+Passive: DNS রেকর্ড, certificate transparency log, প্রকাশ্য নথি।¶Active: পোর্ট স্ক্যান, পেজে অনুরোধ; লগে ধরা পড়ে।¶দুটোই শুধু অনুমোদিত scope-এ।~Passive uses public sources; active sends traffic and is logged. Stay within authorised scope.
+নিজের ডোমেইনের certificate log-এ কোন subdomain আছে দেখুন।~Check your domain in certificate logs.
+অপ্রয়োজনীয় subdomain ও পুরোনো সার্ভার সরান।~Remove stale subdomains and servers.
+
+20|DNS Enumeration ও Subdomain Takeover~DNS enumeration and takeover
+DNS থেকে যা জানা যায়।~What DNS reveals.
+রেকর্ড: A, AAAA, CNAME, MX, TXT, NS।¶বাতিল করা সেবার দিকে CNAME থেকে গেলে অন্য কেউ সেই subdomain দখল করতে পারে।~A CNAME left pointing at a removed service can be claimed by someone else.
+dig দিয়ে নিজের ডোমেইনের রেকর্ডগুলো দেখুন।~Query your own records with dig.
+সেবা বন্ধের সাথে DNS রেকর্ড মুছুন।~Delete DNS records with retired services.
+
+20|Search Dorking
+সার্চ ইঞ্জিনে ফাঁস খোঁজা।~Finding exposure through search.
+site:, filetype:, intitle: দিয়ে ভুল করে প্রকাশ হওয়া ফাইল বা পেজ পাওয়া যায়। পেলেই অন্যের ডেটা খুলে দেখার অনুমতি হয় না।~Search operators reveal exposed pages; finding is not permission to open others' data.
+শুধু নিজের ডোমেইনে site: দিয়ে খুঁজুন।~Search only your own domain.
+ব্যক্তিগত ফাইল প্রকাশ্যে রাখবেন না; robots.txt নিরাপত্তা নয়।~robots.txt is not security.
+
+20|Service Enumeration ও Banner~Service enumeration
+কোন সেবা, কোন সংস্করণ।~Which service and version.
+খোলা পোর্টের পর সেবা চেনা: SSH, FTP, SMB, SNMP, SMTP।¶Banner সংস্করণ জানাতে পারে, তবে সবসময় সত্য নয়; হাতে যাচাই করুন।~Identify services behind ports; banners can mislead, so verify.
+নিজের VM-এ nmap -sV ও ss -tulpn মেলান।~Compare nmap with ss on your VM.
+অপ্রয়োজনীয় সেবা বন্ধ, guest access বন্ধ।~Disable unused services and guest access.
+
+21|CVE, CVSS ও Exploit পড়া~Reading CVEs and exploits
+পরিচিত দুর্বলতা বিচার।~Judging known flaws.
+CVE আইডি থেকে আক্রান্ত সংস্করণ, শর্ত ও প্যাচ পড়ুন। CISA KEV তালিকায় বাস্তবে ব্যবহৃত দুর্বলতা থাকে।¶প্রকাশ্য exploit কোড ভুয়া বা ক্ষতিকর হতে পারে।~Read affected versions and fixes; the CISA KEV list marks exploited flaws. Public exploit code may be malicious.
+নিজের একটি সফটওয়্যারের সাম্প্রতিক advisory পড়ুন।~Read an advisory for software you use.
+অচেনা exploit না পড়ে চালাবেন না।~Never run unread exploit code.
+
+21|Buffer Overflow (ধারণা)~Buffer overflow concepts
+জায়গার চেয়ে বেশি তথ্য।~More data than the space holds.
+Buffer-এর সীমা ছাড়িয়ে লিখলে পাশের মেমোরি বদলে যায়; প্রোগ্রাম ক্র্যাশ করতে বা আক্রমণকারীর ইচ্ছায় চলতে পারে।¶প্রতিরক্ষা: stack canary, ASLR, DEP/NX।~Writing past a buffer corrupts memory. Canaries, ASLR and NX make abuse harder.
+শিক্ষামূলক ল্যাবে AddressSanitizer-এর রিপোর্ট পড়ুন।~Read an AddressSanitizer report in a lab.
+সীমা যাচাই, compiler সুরক্ষা চালু, প্যাচ।~Check bounds, enable protections, patch.
+
+21|Reverse ও Bind Shell (ধারণা)~Reverse and bind shells
+দূর থেকে কমান্ডের পথ।~Remote command channels.
+Bind shell-এ আক্রান্ত মেশিন পোর্ট খুলে অপেক্ষা করে; reverse shell-এ সে নিজে বাইরে সংযোগ করে, তাই ভেতরমুখী firewall এড়াতে পারে।~A bind shell listens; a reverse shell calls out, which can slip past inbound rules.
+ল্যাবের লগ ও ss আউটপুটে অস্বাভাবিক সংযোগ চিনুন।~Spot odd connections in lab output.
+বাহিরমুখী ট্রাফিকও সীমিত ও নজরদারি করুন; EDR।~Filter and monitor outbound traffic.
+
+22|Log ও Memory বিশ্লেষণ~Log and memory analysis
+ঘটনার সময়রেখা বানানো।~Building a timeline.
+লগ থেকে কে, কখন, কোথা থেকে জানা যায়। RAM-এ চলমান প্রসেস ও সংযোগ থাকে যা বন্ধ করলে হারায়।¶আগে উদ্বায়ী প্রমাণ, পরে ডিস্ক।~Logs show who and when; memory holds volatile evidence, so collect it first.
+প্রশিক্ষণের নমুনা dump Volatility দিয়ে দেখুন।~Explore a training dump in Volatility.
+কেন্দ্রীয় লগ ও সঠিক সময়।~Centralise logs and sync time.
+
+22|Malware Analysis (ভিত্তি)~Malware analysis basics
+নমুনা নিরাপদে বোঝা।~Studying samples safely.
+Static: না চালিয়ে hash, লেখা (strings), import দেখা।¶Dynamic: বিচ্ছিন্ন sandbox-এ চালিয়ে ফাইল ও নেটওয়ার্ক আচরণ দেখা।¶YARA দিয়ে ধরন চেনা যায়।~Static analysis inspects without running; dynamic analysis watches behaviour in an isolated sandbox.
+নিজের লেখা নিরীহ প্রোগ্রামে strings চালান।~Run strings on your own program.
+আসল নমুনা শুধু প্রশিক্ষিত হয়ে, বিচ্ছিন্ন ল্যাবে।~Handle real samples only with training and isolation.
+
+22|Steganography ও Metadata~Steganography and metadata
+ছবির ভেতরে লুকানো তথ্য।~Data hidden in files.
+Steganography ছবি বা অডিওতে বার্তা লুকায়। Metadata-তে ডিভাইস, সময়, কখনো অবস্থান থাকে। CTF-এ দুটোই আসে।~Steganography hides messages; metadata can reveal device, time and place.
+নিজের ছবিতে exiftool চালান।~Run exiftool on your photo.
+শেয়ারের আগে location metadata মুছুন।~Strip location before sharing.
+
+23|Anonymity বনাম Privacy~Anonymity versus privacy
+দুটো এক নয়।~Not the same thing.
+Privacy: কী তথ্য কে দেখবে তা নিয়ন্ত্রণ। Anonymity: পরিচয় অজানা থাকা। Incognito শুধু নিজের ডিভাইসে history রাখে না; সাইট ও নেটওয়ার্ক থেকে লুকায় না।~Privacy controls who sees data; anonymity hides identity. Private windows do neither fully.
+ব্রাউজারের tracker ও cookie সেটিং পরীক্ষা করুন।~Review tracker and cookie settings.
+কম তথ্য দিন; অপ্রয়োজনীয় অনুমতি বন্ধ।~Share less.
+
+23|VPN, Proxy ও Tor
+পথ লুকানোর তিন উপায়।~Three ways to reroute.
+Proxy অনুরোধ অন্যের মাধ্যমে পাঠায়। VPN ডিভাইসের ট্রাফিক প্রদানকারী পর্যন্ত এনক্রিপ্ট করে, তাই ভরসা প্রদানকারীর ওপর। Tor একাধিক relay ঘুরিয়ে পাঠায়, ধীর কিন্তু বেশি বেনামি।¶কোনোটিই অপরাধ বৈধ করে না বা পুরো নিরাপত্তা দেয় না।~Proxies relay, VPNs shift trust to the provider, Tor layers relays. None make illegal acts legal.
+কোনটি কার কাছ থেকে কী লুকায় ছক বানান।~Chart what each hides from whom.
+বিশ্বস্ত প্রদানকারী, HTTPS বজায় রাখুন।~Choose trusted providers and keep HTTPS.
+
+23|ব্যক্তিগত ডিজিটাল সুরক্ষা~Personal digital safety
+সবার আগে নিজেকে রক্ষা।~Protect yourself first.
+পাসওয়ার্ড ম্যানেজার, MFA বা passkey, আপডেট, স্ক্রিন লক, ব্যাকআপ।¶ইমেইল অ্যাকাউন্ট সবচেয়ে গুরুত্বপূর্ণ, কারণ অন্যগুলোর reset সেখানে যায়।~Manager, MFA, updates, lock and backups. Guard email most.
+নিজের অ্যাকাউন্টের লগইন করা ডিভাইস তালিকা দেখুন।~Review signed-in devices.
+অচেনা সেশন সরিয়ে পাসওয়ার্ড বদলান।~Remove unknown sessions.
+
+4|DHCP · ARP · NAT
+স্থানীয় নেটওয়ার্কের তিন কাজ।~Three local network jobs.
+DHCP নিজে থেকে IP দেয়। ARP IP থেকে MAC খোঁজে। NAT অনেক প্রাইভেট IP-কে একটি পাবলিক IP দিয়ে বাইরে নেয়।¶ARP-তে প্রমাণীকরণ নেই।~DHCP assigns IPs, ARP maps to MAC without authentication, NAT shares a public IP.
+নিজের ডিভাইসে ip neigh দেখুন।~Run ip neigh.
+DHCP snooping; NAT-কে firewall ভাববেন না।~Use DHCP snooping; NAT is not a firewall.
+
+4|VLAN ও Segmentation~VLANs and segmentation
+নেটওয়ার্ক আলাদা ঘরে ভাগ।~Splitting the network.
+VLAN একই switch-এ আলাদা নেটওয়ার্ক বানায়। ভাগ করা থাকলে একটি ডিভাইস আক্রান্ত হলেও ছড়ানো কঠিন।~Segmentation limits how far a compromise spreads.
+অফিস, অতিথি, ক্যামেরার জন্য নকশা আঁকুন।~Design office, guest and camera zones.
+ভাগের মাঝে default deny।~Deny between segments by default.
+
+5|OWASP WSTG ও Testing চেকলিস্ট~Web testing checklist
+এলোমেলো নয়, নিয়মে পরীক্ষা।~Test methodically.
+ক্রম: তথ্য সংগ্রহ → কনফিগ → পরিচয় ও লগইন → অনুমতি → সেশন → ইনপুট → error → crypto → business logic → client-side।~Follow the WSTG areas from recon to client side.
+ল্যাব অ্যাপের জন্য চেকলিস্ট বানান।~Make a checklist for a lab app.
+অনুমোদিত scope; ডেটা নষ্ট হয় এমন পরীক্ষা নয়।~Stay in scope and avoid destructive tests.
+
+5|GraphQL ও WebSocket
+আধুনিক API-র দুই ধরন।~Two modern API styles.
+GraphQL-এ এক endpoint-এ client চাহিদা লেখে; অতি-গভীর query ও field অনুমতির অভাব ঝুঁকি।¶WebSocket স্থায়ী দুইমুখী সংযোগ; Origin ও প্রতিটি বার্তার অনুমতি যাচাই লাগে।~Watch GraphQL depth and field access; check WebSocket origin and message authorisation.
+নিজের অ্যাপের endpoint ও বার্তার তালিকা করুন।~Inventory your endpoints and messages.
+অনুমতি, query সীমা, rate limit।~Authorise and limit.
+
+6|Symmetric বনাম Asymmetric~Symmetric versus asymmetric
+এক চাবি নাকি দুই।~One key or two.
+Symmetric (AES-GCM, ChaCha20): একই চাবি, দ্রুত। Asymmetric (RSA, ECC): public ও private। TLS asymmetric পদ্ধতিতে পরিচয় ও চাবি বিনিময় করে, ডেটা symmetric-এ পাঠায়।¶Quantum-এর জন্য post-quantum মান (যেমন ML-KEM) আসছে।~TLS uses asymmetric methods to set up, symmetric for data. Post-quantum standards such as ML-KEM are arriving.
+openssl বা GPG দিয়ে নিজের ফাইল এনক্রিপ্ট করুন।~Encrypt your own file.
+পরীক্ষিত লাইব্রেরি, authenticated encryption।~Use vetted libraries.
+
+6|Hash, Salt ও Password সংরক্ষণ~Hashing and salting
+পাসওয়ার্ড কখনো খোলা নয়।~Never store plain passwords.
+প্রতিটি ইউজারের আলাদা salt একই পাসওয়ার্ডের hash আলাদা করে। ধীর algorithm (Argon2id, scrypt, bcrypt) অনুমান ব্যয়বহুল করে।~Unique salts and slow algorithms make guessing costly.
+নিজের অ্যাপ কোন algorithm ব্যবহার করে দেখুন।~Check your app's algorithm.
+দ্রুত hash (SHA-256 একা) দিয়ে পাসওয়ার্ড রাখবেন না।~Do not use a bare fast hash.
+
+7|Social Engineering কৌশল চেনা~Spotting manipulation
+মনের দুর্বলতা লক্ষ্য।~Targeting human habits.
+Pretexting (বানানো গল্প), baiting (টোপ), quid pro quo (সাহায্যের বিনিময়), tailgating। কর্তৃত্ব ও তাড়া দেখিয়ে চাপ দেয়।~Pretexting, baiting, quid pro quo and tailgating rely on authority and urgency.
+পরিবারের জন্য যাচাই করার নিয়ম বানান।~Agree a family verification rule.
+চাপ দিলে থামুন, আলাদা পথে যাচাই।~Pause and verify separately.
+
+8|Wi-Fi Handshake ও Deauth (ধারণা)~Wi-Fi handshake concepts
+সংযোগ কীভাবে হয়।~How joining works.
+WPA2 চার ধাপের handshake করে; দুর্বল পাসওয়ার্ড হলে ধরা handshake থেকে অফলাইনে অনুমান করা যায়। Deauth ফ্রেমে ডিভাইস বিচ্ছিন্ন করা যায়; WPA3 ও PMF সুরক্ষা বাড়ায়।~Weak WPA2 passwords can be guessed offline; WPA3 and protected management frames help.
+নিজের রাউটারে WPA3 বা PMF আছে কিনা দেখুন।~Check your router for WPA3 or PMF.
+লম্বা পাসফ্রেজ। অন্যের নেটওয়ার্কে পরীক্ষা নয়।~Long passphrase; never test others' networks.
+
+8|Mobile App Testing
+অ্যাপের ভেতর ও যোগাযোগ।~App internals and traffic.
+Static: APK-র কনফিগ ও permission পড়া (jadx)।¶Dynamic: পরীক্ষার ডিভাইসে ট্রাফিক ও স্টোরেজ দেখা। MobSF দুটোতেই সাহায্য করে।~Read the package and watch behaviour on a test device; MobSF helps.
+নিজের বানানো অ্যাপ MobSF-এ পরীক্ষা করুন।~Scan your own app.
+অ্যাপে secret রাখবেন না; যাচাই সার্ভারে।~No secrets in apps.
+
+9|Cloud IAM ও Storage ভুল~Cloud IAM and storage mistakes
+বেশিরভাগ ফাঁস কনফিগ থেকে।~Many leaks are misconfiguration.
+সবার জন্য খোলা bucket, কোডে access key, wildcard অনুমতি, MFA ছাড়া root অ্যাকাউন্ট।¶Firebase বা Supabase-এ security rule না লিখলে ডেটা খোলা থাকতে পারে।~Open buckets, leaked keys, wildcard rights and missing database rules.
+নিজের প্রজেক্টের database rule পড়ুন।~Review your database rules.
+অস্থায়ী credential, rule পরীক্ষা, key rotation।~Short-lived credentials and tested rules.
+
+11|MITRE ATT&CK ও Kill Chain
+আক্রমণের ধাপের মানচিত্র।~Maps of attacks.
+Cyber Kill Chain-এর ৭ ধাপ: reconnaissance, weaponization, delivery, exploitation, installation, command and control, actions on objectives।¶ATT&CK কৌশলগুলো tactic অনুযায়ী সাজায়; detection পরিকল্পনায় কাজে লাগে।~Seven kill chain stages; ATT&CK organises techniques by tactic.
+একটি প্রকাশিত ঘটনার ধাপগুলো মিলান।~Map a public incident.
+প্রতি ধাপে ধরার উপায় ভাবুন।~Plan detection per stage.
+
+11|Honeypot ও Detection Rule~Honeypots and detection rules
+ফাঁদ ও সতর্কতার নিয়ম।~Traps and alerts.
+Honeypot আসলের মতো দেখতে নজরদারির সিস্টেম। Sigma লগের, Snort বা Suricata নেটওয়ার্কের rule লেখে।~Honeypots attract attackers; Sigma and Suricata express detections.
+ল্যাবে ব্যর্থ লগইনের rule লিখুন।~Write a failed-login rule.
+Honeypot আলাদা নেটওয়ার্কে রাখুন।~Isolate honeypots.
+
+12|Ubuntu ও Kali ল্যাব সাজানো~Setting up your lab
+শূন্য থেকে ল্যাব।~A lab from scratch.
+ধাপ: ১. VirtualBox ২. অফিসিয়াল সাইট থেকে ISO ৩. checksum যাচাই ৪. VM (কম RAM হলে হালকা distro) ৫. host-only নেটওয়ার্ক ৬. snapshot।¶কম্পিউটার না থাকলে ব্রাউজারভিত্তিক ল্যাব বা Termux দিয়ে শুরু।~Install, verify, isolate, snapshot. Without a PC, use browser labs or Termux.
+ল্যাবের একটি নকশা আঁকুন।~Sketch your lab.
+অফিসিয়াল উৎস ছাড়া image নয়।~Use official images only.
+
+13|রোডম্যাপ প্রম্পট~Study plan prompt
+নিজের মতো পড়ার পরিকল্পনা।~A personal plan.
+আমি ethical hacking শিখছি। আমার স্তর: [স্তর], সপ্তাহে সময়: [ঘণ্টা]। ৪ সপ্তাহের পরিকল্পনা দাও, শুধু বৈধ ল্যাব দিয়ে।~I am learning ethical hacking. Level: [level], hours weekly: [hours]. Give a 4-week plan using legal labs only.
+[ ] অংশ পূরণ করুন।~Fill the brackets.
+পরিকল্পনা অফিসিয়াল সিলেবাসে মেলান।~Check against official syllabi.
+
+14|Rules of Engagement টেমপ্লেট~Rules of engagement template
+লিখিত অনুমতিতে কী থাকবে।~What written permission holds.
+মালিকের নাম ও স্বাক্ষর, টার্গেট, বাদ দেওয়া অংশ, সময়, অনুমোদিত পদ্ধতি, ডেটা সংরক্ষণ ও মুছা, জরুরি থামানোর যোগাযোগ।~Owner signature, targets, exclusions, window, methods, data handling and stop contact.
+নমুনা এক পাতা লিখুন।~Draft one page.
+মৌখিক সম্মতিতে কাজ করবেন না।~Never rely on verbal consent.`.split("\n\n").map(r=>{const[h,...f]=r.split("\n"),i=h.indexOf("|"),[t,te]=h.slice(i+1).split("~"),[s,w,p,d]=f.map(x=>x.split("~"));return{c:MOVE[t]||+h.slice(0,i),k:t,ke:te||t,s,w,p,d,id:h}}).sort((a,b)=>ORDER.indexOf(a.c)-ORDER.indexOf(b.c));
+const $=i=>document.getElementById(i);
+let c={lang:"bn",theme:"dark",font:"",size:16,blur:7,clear:6,lite:(navigator.deviceMemory||8)<=3,motion:true,fav:[],done:[]};
+try{Object.assign(c,JSON.parse(localStorage.getItem("hacklab")))}catch(e){}
+c.blur=Math.min(c.blur,14);
+const save=()=>{try{localStorage.setItem("hacklab",JSON.stringify(c))}catch(e){}};
+const T=(b,e)=>c.lang==="bn"?b:e;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+let cat=0,key="Ctrl";
+const caps=k=>`<kbd>${esc(k)}</kbd>`;
+const L=a=>esc(a[c.lang==="bn"?0:1]||a[0]).replace(/¶/g,"<br>");
+const card=s=>`<div class="sc" data-id="${esc(s.id)}" data-c="${s.c}"><button class="star" aria-label="Favorite">${c.fav.includes(s.id)?"★":"☆"}</button><h3>${esc(T(s.k,s.ke))}</h3><p>${L(s.s)}</p><details><summary>${T("বিস্তারিত পড়ুন","Read details")}</summary><h4>${s.c===13?T("প্রম্পট","Prompt"):T("ব্যাখ্যা","Explanation")}</h4><p class="body">${L(s.w)}</p><h4>${T("অনুশীলন","Practice")}</h4><p>${L(s.p)}</p><h4>${T("সুরক্ষা ও সতর্কতা","Defence and caution")}</h4><p>${L(s.d)}</p></details><button class="done${c.done.includes(s.id)?" on":""}">${c.done.includes(s.id)?T("✓ শিখেছি","✓ Learned"):T("শেখা বাকি","To learn")}</button>${s.c===13?` <button class="copy">${T("কপি","Copy")}</button>`:""}</div>`;
+const picked={};
+const score=()=>{const k=Object.keys(picked);$("score").textContent=T("স্কোর: ","Score: ")+k.filter(i=>picked[i]===QZ[i][3]).length+"/"+QZ.length};
+const quiz=()=>`<p id="score" class="quiz" aria-live="polite"></p>`+QZ.map((q,i)=>`<div class="sc quiz"><h3>${i+1}. ${esc(T(q[0],q[1]))}</h3>${q[2].map((o,j)=>{const x=o.split("|");return`<button data-q="${i}" data-o="${j}">${L(x)}</button>`}).join("")}</div>`).join("");
+function info(){const n=S.filter(s=>c.done.includes(s.id)).length;
+ $("info").innerHTML=`<h2>${T("আমার অগ্রগতি","My progress")}: ${n}/${S.length}</h2><progress max="${S.length}" value="${n}" style="width:100%;accent-color:var(--ac)"></progress><p class="mute">${T("শুধু নিজের ডিভাইস, ল্যাব বা লিখিত অনুমতি পাওয়া সিস্টেমে অনুশীলন করুন।","Practise only on your own devices, labs, or systems you have written permission to test.")}</p>`}
+function list(){
+ const q=$("q").value.toLowerCase().trim();
+ if(!q&&cat===15){$("list").innerHTML=quiz();for(const k in picked){const b=$("list").querySelectorAll(`[data-q="${k}"]`);b[QZ[k][3]].classList.add("ok");if(picked[k]!==QZ[k][3])b[picked[k]].classList.add("no")}score();return}
+ const r=S.filter(s=>(q||!cat||(cat===16?c.fav.includes(s.id):s.c===cat))&&[s.k,s.ke,...s.s,...s.w,...s.p,...s.d].join(" ").toLowerCase().includes(q));
+ $("list").innerHTML=r.map((s,i)=>(i&&r[i-1].c===s.c?"":`<h2 class="ch" data-c="${s.c}">${T(...CATS[s.c])} <span class="mute">(${r.filter(x=>x.c===s.c).length})</span></h2>`)+card(s)).join("")||`<p>${T("কিছু পাওয়া যায়নি।","Nothing found.")}</p>`;
+}
+function draw(){
+ document.documentElement.lang=c.lang;
+ $("lang").textContent=T("English","বাংলা");
+ $("q").placeholder=T("খুঁজুন: nmap, XSS, ফিশিং…","Search: nmap, XSS, phishing…");
+ [["st","সেটিংস","Settings"],["l1","থিম","Theme"],["l2","ফন্ট","Font"],["l3","লেখার আকার","Text size"],["l4","কাচের blur","Glass blur"],["l5","অ্যানিমেশন","Animation"],["l6","কাচের ঘনত্ব","Glass tint"],["l7","পারফরম্যান্স মোড (দুর্বল ফোন)","Performance mode (slow phones)"],["l0","ভাষা","Language"],["l8","হাইলাইট রং","Accent colour"],["g1","চেহারা","Appearance"],["g2","কাচ ও গতি","Glass and speed"],["g3","আপনার ডেটা","Your data"],["exp","ব্যাকআপ কপি করুন","Copy backup"],["imp","নিচের ব্যাকআপ ফিরিয়ে আনুন","Restore backup below"],["def","ডিফল্ট সেটিংস","Default settings"],["wipe","অগ্রগতি ও প্রিয় মুছুন","Erase progress and favorites"],["close","বন্ধ করুন","Close"]].forEach(x=>$(x[0]).textContent=T(x[1],x[2]));
+ $("tabs").innerHTML=CATS.map((x,i)=>`<button data-i="${i}" class="${i===cat?"on":""}" style="order:${ORDER.indexOf(i)}">${T(...x)}</button>`).join("");
+ $("theme").options[0].text=T("ডার্ক","Dark");$("theme").options[1].text=T("লাইট","Light");
+ $("sl").value=c.lang;$("back").setAttribute("aria-label",T("ফিরে যান","Back"));$("data").placeholder=T("ব্যাকআপ লেখা এখানে পেস্ট করুন","Paste backup text here");
+ info();list();bar();
+}
+const BAR=[[0,"⌂","হোম","Home"],[1,"◎","রোডম্যাপ","Roadmap"],[15,"✎","কুইজ","Quiz"],[16,"★","প্রিয়","Saved"],[-1,"⌕","খুঁজুন","Search"]];
+function bar(){const el=$("bar");if(el.children.length<2)el.insertAdjacentHTML("beforeend",BAR.map(x=>`<button data-c="${x[0]}"></button>`).join(""));
+ let at=BAR.findIndex(x=>x[0]===cat);if(at<0)at=0;
+ [...el.querySelectorAll("button")].forEach((b,i)=>{b.innerHTML=`<b aria-hidden="true">${BAR[i][1]}</b>${T(BAR[i][2],BAR[i][3])}`;i===at?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
+ $("bub").style.transform=`translateX(${at*100}%)`}
+function go(n){cat=n;$("q").value="";draw();const t=$("tabs"),b=t.children[n];t.scrollLeft=b.offsetLeft-t.offsetLeft-60;shown=n;scrollTo(0,0)}
+$("bar").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.c;if(n<0){document.querySelector("header").classList.remove("mini");scrollTo(0,0);$("q").focus({preventScroll:true})}else go(n)};
+function apply(){const r=document.documentElement;r.classList.toggle("light",c.theme==="light");r.classList.toggle("calm",!c.motion);r.style.fontSize=c.size+"px";r.style.setProperty("--blur",c.blur+"px");r.style.setProperty("--a",(c.theme==="light"?c.clear+28:c.clear)/100);r.classList.toggle("lite",c.lite);c.accent?r.style.setProperty("--ac",c.accent):r.style.removeProperty("--ac");$("accent").value=c.accent||(c.theme==="light"?"#0e7490":"#67e8f9");c.font?r.style.setProperty("--font",c.font):r.style.removeProperty("--font")}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){cat=+b.dataset.i;$("q").value="";const x=$("tabs").scrollLeft;draw();$("tabs").scrollLeft=x;scrollTo(0,0)}};
+$("list").onclick=e=>{const o=e.target.closest("[data-q]");if(o){const q=QZ[o.dataset.q];[...o.parentNode.querySelectorAll("button")].forEach((b,j)=>{b.classList.remove("no");b.classList.toggle("ok",j===q[3])});if(+o.dataset.o!==q[3])o.classList.add("no");picked[o.dataset.q]=+o.dataset.o;score();return}const d=e.target.closest(".sc"),b=e.target.closest("button");if(!d||!b)return;const id=d.dataset.id;
+ if(b.classList.contains("copy")){const x=S.find(s=>s.id===id);navigator.clipboard?.writeText(x.w[c.lang==="bn"?0:1].replace(/¶/g,String.fromCharCode(10))).then(()=>b.textContent=T("কপি হয়েছে","Copied"),()=>b.textContent=T("লেখা চেপে ধরে কপি করুন","Long-press to copy"));return}
+ const a=b.classList.contains("star")?c.fav:c.done,i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();const on=i<0;if(b.classList.contains("star")){b.textContent=on?"★":"☆";if(cat===16)list()}else{b.classList.toggle("on",on);b.textContent=on?T("✓ শিখেছি","✓ Learned"):T("শেখা বাকি","To learn")}info()};
+$("q").oninput=list;
+$("lang").onclick=()=>{c.lang=T("en","bn");save();draw()};
+const dlg=$("dlg");let pushed=false,armed=0;
+let frame=0;
+const sync=()=>["theme","font","size","blur","clear","lite","motion"].forEach(k=>{const el=$(k);el[el.type==="checkbox"?"checked":"value"]=c[k]});
+const still=()=>!c.motion||matchMedia("(prefers-reduced-motion:reduce)").matches;
+let anim;
+function slide(from,to,ms){if(anim)anim.cancel();anim=dlg.animate([{transform:`translate3d(0,${from},0)`},{transform:`translate3d(0,${to},0)`}],{duration:still()?0:ms,easing:"cubic-bezier(.32,.72,0,1)",fill:"both"});return anim}
+function hide(y=0){if(!dlg.open||dlg.classList.contains("out"))return;dlg.classList.add("out");dlg.style.transform="";
+ slide(y+"px","100%",300).onfinish=()=>{dlg.close();anim.cancel();dlg.classList.remove("out");root.classList.remove("sheet")}}
+let y0=null,dy=0,t0=0;
+dlg.addEventListener("touchstart",e=>{y0=null;if(e.touches.length>1||e.target.closest("input,select,textarea"))return;
+ if(!e.target.closest(".top")&&dlg.querySelector(".body2").scrollTop>0)return;y0=e.touches[0].clientY;dy=0;t0=e.timeStamp},{passive:true});
+dlg.addEventListener("touchmove",e=>{if(y0===null)return;const d=e.touches[0].clientY-y0;if(d<=0&&!dy)return;if(e.cancelable)e.preventDefault();
+ if(anim){anim.cancel();anim=null}dy=Math.max(d,0);dlg.style.transform=`translate3d(0,${dy}px,0)`},{passive:false});
+function drop(e){if(y0===null)return;y0=null;if(!dy)return;const y=dy;dy=0;
+ if(y>120||y/(e.timeStamp-t0)>.6)shut(y);else{dlg.style.transform="";slide(y+"px","0px",260)}}
+dlg.addEventListener("touchend",drop);dlg.addEventListener("touchcancel",drop);
+function shut(y){if(!dlg.open||dlg.classList.contains("out"))return;hide(typeof y==="number"?y:0);if(pushed){pushed=false;history.back()}}
+$("gear").onclick=()=>{$("msg").textContent="";if(dlg.open)return;root.classList.add("sheet");dlg.showModal();slide("100%","0px",420);dlg.querySelector(".body2").scrollTop=0;try{history.pushState({s:1},"");pushed=true}catch(e){}};
+addEventListener("popstate",()=>{pushed=false;hide()});
+dlg.oncancel=e=>{e.preventDefault();shut()};
+dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)shut()}};
+["back","x","close"].forEach(i=>$(i).onclick=shut);
+$("sl").onchange=e=>{c.lang=e.target.value;save();draw()};
+$("accent").oninput=e=>{c.accent=e.target.value;save();apply()};
+const say=(b,e)=>$("msg").textContent=T(b,e);
+$("exp").onclick=()=>{const a=$("data");a.value=JSON.stringify(c);a.select();navigator.clipboard?.writeText(a.value).then(()=>say("কপি হয়েছে।","Copied."),()=>say("লেখাটি চেপে ধরে কপি করুন।","Long-press the text to copy."))};
+$("imp").onclick=()=>{try{const d=JSON.parse($("data").value);if(!Array.isArray(d.fav)||!Array.isArray(d.done))throw 0;const ok={lang:["bn","en"].includes(d.lang),theme:["dark","light"].includes(d.theme),font:typeof d.font==="string",size:Number.isFinite(d.size),blur:Number.isFinite(d.blur),clear:Number.isFinite(d.clear),lite:typeof d.lite==="boolean",motion:typeof d.motion==="boolean",accent:/^(#[0-9a-f]{6})?$/i.test(d.accent)};for(const k in ok)if(ok[k])c[k]=d[k];c.fav=d.fav;c.done=d.done;for(const k of["notes","days","rev","ms"])c[k]=d[k]&&typeof d[k]==="object"?d[k]:{};c.last=typeof d.last==="string"?d.last:"";save();sync();apply();draw();say("ফিরিয়ে আনা হয়েছে।","Restored.")}catch(e){say("ব্যাকআপ লেখা ঠিক নেই। পুরোটা পেস্ট করুন।","Invalid backup. Paste the whole text.")}};
+$("def").onclick=()=>{Object.assign(c,{theme:"dark",font:"",size:16,blur:7,clear:6,motion:true,lite:false,accent:""});save();sync();apply();say("ডিফল্ট সেটিংস ফিরেছে।","Defaults restored.")};
+$("wipe").onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();say("নিশ্চিত হলে ৪ সেকেন্ডের মধ্যে আবার চাপুন।","Tap again within 4 seconds to confirm.");return}armed=0;c.fav=[];c.done=[];save();draw();say("মুছে ফেলা হয়েছে।","Erased.")};
+$("theme").addEventListener("change",apply);
+["theme","font","size","blur","clear","lite","motion"].forEach(k=>{const el=$(k),p=el.type==="checkbox"?"checked":"value";el[p]=c[k];el.oninput=()=>{c[k]=el[p];if(!frame)frame=requestAnimationFrame(()=>{frame=0;apply()})};el.onchange=()=>{c[k]=el[p];save();apply()}});
+let shown=0;
+function spy(){let n=cat;
+ if(!cat&&!$("q").value){const line=hd.getBoundingClientRect().bottom+40;
+  if($("list").getBoundingClientRect().top<line){const el=[...$("list").children].find(x=>x.getBoundingClientRect().bottom>line);if(el&&el.dataset.c)n=+el.dataset.c}}
+ const t=$("tabs"),b=t.children[n];if(!b)return;
+ [...t.children].forEach((x,i)=>x.classList.toggle("on",i===n));
+ if(n!==shown){shown=n;const a=b.getBoundingClientRect(),r=t.getBoundingClientRect();
+  t.scrollBy({left:a.left+a.width/2-r.left-r.width/2,behavior:c.motion?"smooth":"auto"})}}
+const hd=document.querySelector("header"),root=document.documentElement;let last=scrollY,wait,busy=false;
+function onScroll(){busy=false;const y=Math.max(scrollY,0),d=y-last;
+ spy();
+ if(y<20){hd.classList.remove("mini");last=y;return}
+ if(Math.abs(d)<10)return;
+ if(d<0)hd.classList.remove("mini");
+ else if(y>90&&!$("q").value&&document.activeElement!==$("q"))hd.classList.add("mini");
+ last=y}
+addEventListener("scroll",()=>{root.classList.add("scrolling");clearTimeout(wait);wait=setTimeout(()=>root.classList.remove("scrolling"),200);
+ if(!busy){busy=true;requestAnimationFrame(onScroll)}},{passive:true});
+apply();draw();
+</script><style>
+#more{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}#more button{flex:1 1 30%}
+#pn{width:min(36rem,100%);height:100%;max-height:100%;max-width:100%;margin:auto;border:0;padding:1rem;background:#0d1228;color:#eef;overflow:auto}
+.light #pn{background:#f4f7fc;color:#111}
+#pn .it{display:block;width:100%;text-align:left;margin:.4rem 0;padding:.7rem;border:1px solid #8885;border-radius:14px;white-space:normal}
+#pn pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.3rem 0}.gw{text-decoration:underline dotted;cursor:help}
+#list textarea,#pn input{box-sizing:border-box;width:100%;padding:.6rem;border-radius:12px;font:inherit;background:transparent;color:inherit;border:1px solid #8887}
+.ok2{border-color:#22c55e!important}.no2{border-color:#ef4444!important}
+#bar{grid-template-columns:repeat(6,1fr)}#bub{width:calc((100% - 10px)/6)}
+</style>
+<dialog id="pn"><button id="pc">✕</button><h2 id="ph"></h2><div id="pb"></div><p id="gm" role="status"></p></dialog>
+<script>
+(()=>{
+c.notes??={};c.days??={};c.rev??={};
+const G={port:"একটি ডিভাইসের নির্দিষ্ট সেবার দরজার নম্বর",payload:"আক্রমণে পাঠানো আসল ক্ষতিকর অংশ",exploit:"দুর্বলতা কাজে লাগানোর কৌশল বা কোড",hash:"ডেটা থেকে তৈরি একমুখী ছাপ",encryption:"চাবি ছাড়া পড়া যায় না এমনভাবে লেখা বদলানো",firewall:"কোন ট্রাফিক ঢুকবে তা নিয়ন্ত্রণকারী পাহারাদার",phishing:"ভুয়া বার্তা দিয়ে তথ্য হাতানো",malware:"ক্ষতিকর সফটওয়্যার",scope:"পরীক্ষার অনুমোদিত সীমা",DNS:"ডোমেইন নাম থেকে IP ঠিকানা বের করার ব্যবস্থা",cookie:"ব্রাউজারে রাখা ছোট তথ্য",session:"লগইনের পর আপনাকে চিনে রাখার সময়কাল"};
+const CMD=[["Linux","pwd","এখন কোন ফোল্ডারে আছেন"],["Linux","ls -la","লুকানোসহ সব ফাইল"],["Linux","chmod 600 file","শুধু মালিক পড়তে ও লিখতে পারবে"],["Linux","grep -i failed app.log","log-এ failed খোঁজা"],["Linux","ss -tuln","কোন port খোলা আছে"],["Nmap","nmap 127.0.0.1","নিজের ডিভাইসের সাধারণ port"],["Nmap","nmap -sV 127.0.0.1","সেবার version"],["Git","git status","কী বদলেছে"],["Git","git add -p","অংশ বেছে stage করা"],["Git","git commit -m \"note\"","পরিবর্তন সংরক্ষণ"],["Git","git log --oneline","সংক্ষিপ্ত ইতিহাস"]];
+const seq=(h,r)=>`<svg viewBox="0 0 320 ${r.length*44+20}" width="100%" fill="currentColor" font-size="12" text-anchor="middle" role="img" aria-label="${h}">`+r.map((x,i)=>`<rect x="20" y="${i*44+8}" width="280" height="30" rx="9" fill="none" stroke="currentColor" opacity=".5"/><text x="160" y="${i*44+28}">${x}</text>`+(i<r.length-1?`<text x="160" y="${i*44+51}">↓</text>`:"")).join("")+"</svg>";
+const DG=[["TCP handshake",["Client → Server: SYN","Server → Client: SYN-ACK","Client → Server: ACK","সংযোগ তৈরি ✓"]],["HTTPS",["ব্রাউজার: হ্যালো","সার্ভার: সার্টিফিকেট","ব্রাউজার যাচাই করে","দুজনে গোপন চাবি বানায়","ডেটা encrypted হয়ে চলে"]],["XSS",["আক্রমণকারী মন্তব্যে script লেখে","সাইট পরিষ্কার না করেই দেখায়","অন্যের ব্রাউজারে script চলে","ঠেকানো: output encoding, CSP"]]];
+const P=[["SMS: আপনার অ্যাকাউন্ট বন্ধ হবে! এখনই OTP পাঠান।",1,"তাড়া দেওয়া আর OTP চাওয়া ফিশিংয়ের লক্ষণ।"],["নিজে লগইন করার পর ব্যাংকের অ্যাপে লেনদেনের রসিদ।",0,"আপনার কাজের ফল, কোনো তথ্য চায় না।"],["ইমেইল: পুরস্কার পেতে bkash-gift.example লিংকে PIN দিন।",1,"অচেনা ডোমেইন, পুরস্কারের লোভ আর PIN চাওয়া।"],["log: এক IP থেকে ১০ সেকেন্ডে ৫০ বার 'Failed password', তারপর 'Accepted'।",1,"Brute force সফল হয়েছে বলে মনে হয়: পাসওয়ার্ড বদলান, IP আটকান।"],["log: GET /index.html 200, একবার।",0,"সাধারণ পেজ অনুরোধ।"],["log: GET /item?id=1' OR '1'='1",1,"SQL injection চেষ্টা।"]];
+const day=(n=0)=>{const d=new Date(Date.now()+n*864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const pn=$("pn"),pb=$("pb");
+const show=(t,h)=>{$("ph").textContent=t;pb.innerHTML=h||"";$("gm").textContent="";if(!pn.open){pn.showModal();if(!history.state?.pn)history.pushState({pn:1},"")}pn.scrollTop=0};
+$("pc").onclick=()=>pn.close();pn.addEventListener("close",()=>{if(history.state?.pn)history.back()});addEventListener("popstate",()=>{if(pn.open)pn.close()});
+const item=(h,fn,p=pb)=>{const b=document.createElement("button");b.className="it";b.innerHTML=h;b.onclick=()=>fn(b);p.append(b);return b};
+const open=id=>{const s=S.find(x=>x.id===id);if(!s)return;pn.close();go(s.c);const d=[...document.querySelectorAll("#list .sc")].find(e=>e.dataset.id===id);if(d){d.querySelector("details").open=true;d.scrollIntoView()}};
+const chapters=fn=>ORDER.filter(i=>S.some(s=>s.c===i)).forEach(i=>{const a=S.filter(s=>s.c===i),n=a.filter(s=>c.done.includes(s.id)).length;item(`${esc(T(...CATS[i]))} — ${n}/${a.length}<br><progress max="${a.length}" value="${n}" style="width:100%"></progress>`,()=>fn(i,a))});
+function quiz(a,title){const q=mix(a).slice(0,10);let i=0,ok=0;
+ const next=()=>{if(i>=q.length){show(title,`<h3>স্কোর: ${ok}/${q.length}</h3>`);return}const s=q[i];
+  show(`${title} (${i+1}/${q.length})`,`<p>${L(s.s)}</p><p>কোন বিষয়ের কথা?</p>`);let done=false;
+  const opts=mix([s,...mix(S.filter(x=>x.c===s.c&&x!==s).concat(mix(S).slice(0,3)).filter((x,j,z)=>x!==s&&z.indexOf(x)===j)).slice(0,3)]);
+  opts.forEach(o=>item(esc(T(o.k,o.ke)),b=>{if(done)return;done=true;const right=o===s;b.classList.add(right?"ok2":"no2");
+   if(right){ok++;delete c.rev[s.id]}else c.rev[s.id]=day(2);save();
+   pb.insertAdjacentHTML("beforeend",right?"<p>✓ সঠিক</p>":`<p>✗ সঠিক উত্তর: <b>${esc(T(s.k,s.ke))}</b><br>আপনার বাছাই "${esc(T(o.k,o.ke))}" হলো: ${L(o.s)}</p>`);
+   item("পরেরটি",()=>{i++;next()})}))};next()}
+function cards(){const due=S.filter(s=>c.rev[s.id]&&new Date(c.rev[s.id].replace(/-/g,"/"))<=new Date());
+ show("ফ্ল্যাশকার্ড",`<p>আজ আবার দেখার: ${due.length}টি। ভুল উত্তরের বিষয় ২ দিন পর এখানে আসে।</p>`);
+ const a=due.length?due:mix(S).slice(0,10);let i=0;
+ const next=()=>{const s=a[i];if(!s){show("ফ্ল্যাশকার্ড","<p>এই পর্ব শেষ ✓</p>");return}
+  show(`কার্ড ${i+1}/${a.length}`,`<h3>${esc(T(s.k,s.ke))}</h3>`);
+  item("উত্তর দেখুন",b=>{b.remove();pb.insertAdjacentHTML("beforeend",`<p>${L(s.s)}</p>`);
+   item("মনে ছিল",()=>{delete c.rev[s.id];save();i++;next()});item("ভুলে গেছি",()=>{c.rev[s.id]=day(2);save();i++;next()})})};
+ if(due.length)next();else item("১০টি এলোমেলো কার্ডে অনুশীলন",next)}
+function sheet(){show("কমান্ড চিটশিট","<p>Nmap শুধু নিজের ডিভাইস বা অনুমোদিত ল্যাবে।</p>");CMD.forEach(([g,x,d])=>item(`${g}<pre>${esc(x)}</pre>${d} · 📋`,b=>navigator.clipboard?.writeText(x).then(()=>$("gm").textContent="কপি হয়েছে: "+x,()=>$("gm").textContent="লেখা চেপে ধরে কপি করুন")))}
+function lab(){show("অনুশীলন");
+ item("টার্মিনাল",()=>hackTerm());
+ item("ফিশিং ও আক্রমণ চেনার খেলা",()=>{let i=0,ok=0;const a=mix(P);const next=()=>{const q=a[i];if(!q){show("ফল",`<h3>${ok}/${a.length}</h3>`);return}show("সন্দেহজনক, নাকি স্বাভাবিক?",`<pre>${esc(q[0])}</pre>`);let done=false;["স্বাভাবিক","সন্দেহজনক"].forEach((t,v)=>item(t,b=>{if(done)return;done=true;if(v===q[1])ok++;b.classList.add(v===q[1]?"ok2":"no2");pb.insertAdjacentHTML("beforeend",`<p>${q[2]}</p>`);item("পরেরটি",()=>{i++;next()})}))};next()})}
+window.hl={show,item};
+const M=[["📚 সূচিপত্র",()=>{show("সূচিপত্র");chapters(i=>{pn.close();go(i)})}],["▶ যেখানে ছিলেন",()=>c.last?open(c.last):alert("আগে কোনো কার্ডের বিস্তারিত খুলুন।")],["❓ অধ্যায় কুইজ",()=>{show("অধ্যায় বাছুন");chapters((i,a)=>quiz(a,T(...CATS[i])))}],["🔁 ফ্ল্যাশকার্ড",cards],["⌨ চিটশিট",sheet],["🧪 অনুশীলন",lab],["🗺 ডায়াগ্রাম",()=>show("ডায়াগ্রাম",DG.map(d=>`<h3>${d[0]}</h3>${seq(d[0],d[1])}`).join(""))],["📖 শব্দকোষ",()=>show("শব্দকোষ",Object.entries(G).map(([k,v])=>`<p><b>${k}</b>: ${v}</p>`).join(""))],["📝 আমার নোট",()=>{show("আমার নোট");const a=S.filter(s=>c.notes[s.id]);if(!a.length)pb.textContent="কোনো কার্ডের বিস্তারিত খুলে নিচে নোট লিখুন।";a.forEach(s=>item(`<b>${esc(T(s.k,s.ke))}</b><br>${esc(c.notes[s.id])}`,()=>open(s.id)))}]];
+const box=document.createElement("div");box.innerHTML=`<p id="st2"></p><div id="more"></div>`;$("info").after(box);
+const EN=["📚 Contents","▶ Continue reading","❓ Chapter quiz","🔁 Flashcards","⌨ Cheatsheet","🧪 Practice","🗺 Diagrams","📖 Glossary","📝 My notes"];
+const rs=document.createElement("button");rs.onclick=M[1][1];$("more").append(rs);
+const menu=()=>{show(T("শিখুন","Learn"));M.forEach(([t,f],i)=>item(T(t,EN[i]),f))};
+BAR.push([99,"✦","শিখুন","Learn"]);$("bar").querySelectorAll("button").forEach(b=>b.remove());
+$("bar").addEventListener("click",e=>{if(e.target.closest('[data-c="99"]')){e.stopPropagation();menu()}},true);
+const streak=()=>{const n=(c.days[day()]||[]).length;let k=0,i=n>=3?0:-1;while((c.days[day(i)]||[]).length>=3){k++;i--}$("st2").textContent=T(`আজকের লক্ষ্য: ${Math.min(n,3)}/3 কার্ড · 🔥 ${k} দিন`,`Today: ${Math.min(n,3)}/3 cards · 🔥 ${k} days`);rs.textContent=T(M[1][0],EN[1])};streak();draw();$("lang").addEventListener("click",streak);
+$("list").addEventListener("click",e=>{const b=e.target.closest("button"),d=e.target.closest(".sc");if(!b||!d||!d.dataset.id)return;const a=c.days[day()]??=[],id=d.dataset.id;if(c.done.includes(id)){if(!a.includes(id))a.push(id)}else if(a.includes(id))a.splice(a.indexOf(id),1);save();streak()});
+const re=new RegExp("\\b("+Object.keys(G).join("|")+")\\b","i");
+$("list").addEventListener("toggle",e=>{const d=e.target,card=d.closest(".sc");if(!d.open||!card?.dataset.id)return;const id=card.dataset.id;c.last=id;save();if(d.querySelector("textarea"))return;
+ d.querySelectorAll("p").forEach(p=>[...p.childNodes].forEach(n=>{if(n.nodeType!==3)return;const m=n.textContent.match(re);if(!m)return;const r=n.splitText(m.index);r.splitText(m[0].length);const s=document.createElement("span");s.className="gw";s.tabIndex=0;s.textContent=m[0];s.onclick=()=>show(m[0],`<p>${G[Object.keys(G).find(k=>k.toLowerCase()===m[0].toLowerCase())]}</p>`);r.replaceWith(s)}));
+ const t=document.createElement("textarea");t.placeholder="কী শিখলেন লিখে রাখুন";t.setAttribute("aria-label","নোট");t.rows=3;t.value=c.notes[id]||"";t.oninput=()=>{t.value?c.notes[id]=t.value:delete c.notes[id];save()};d.append(t)},true);
+})();
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")</script>
+<style>
+#to{background:#05070f;color:#d7ffe4;font:.8rem/1.45 monospace;padding:.8rem;border-radius:14px;height:52vh;overflow:auto;border:1px solid #67e8f955}
+#keys{display:flex;gap:.3rem;overflow-x:auto;margin:.4rem 0}#keys button{min-width:2.6rem}
+#list .sc[data-c="1"]{margin-left:1.4rem;position:relative;overflow:visible;content-visibility:visible;contain:none}
+#list .sc[data-c="1"]::before{content:"";position:absolute;left:-1rem;top:0;bottom:-1rem;border-left:2px solid #8886}
+#list .sc[data-c="1"]::after{content:"";position:absolute;left:-1.3rem;top:1.3rem;width:.7rem;height:.7rem;border-radius:50%;background:#64748b}
+#list .sc[data-c="1"]:has(.on)::after{background:var(--ac);box-shadow:0 0 10px var(--ac)}
+</style>
+<script>
+function hackTerm(){const{show,item}=window.hl;
+const H="/home/student",has=(o,k)=>Object.hasOwn(o,k);
+const fresh=()=>({"/":{d:1},"/home":{d:1},[H]:{d:1},[H+"/notes"]:{d:1},"/etc":{d:1},"/var":{d:1},"/var/log":{d:1},
+[H+"/readme.txt"]:{t:"missions লিখে কাজগুলো দেখুন। help লিখলে কমান্ডের তালিকা।",m:"644"},
+[H+"/.secret"]:{t:"FLAG{hidden_files_need_ls_a}",m:"644"},
+[H+"/notes/pass.txt"]:{t:"demo-password-only",m:"644"},
+"/etc/hosts":{t:"127.0.0.1 localhost\n10.0.0.5 lab.local",m:"644",o:1},
+"/etc/shadow":{t:"root:x",m:"600",o:1},
+"/var/log/auth.log":{t:"Accepted password for student from 10.0.0.2\nFailed password for admin from 10.0.0.9\nFailed password for admin from 10.0.0.9\nFailed password for root from 10.0.0.9\nAccepted password for admin from 10.0.0.9",m:"644",o:1}});
+c.fs??=fresh();c.ms??={};c.hist??=[];let cwd=H,pos=c.hist.length;
+const norm=p=>{p=p||".";if(p==="~"||p.startsWith("~/"))p=H+p.slice(1);const a=[];for(const x of(p[0]==="/"?p:cwd+"/"+p).split("/")){if(x==="..")a.pop();else if(x&&x!==".")a.push(x)}return"/"+a.join("/")};
+const node=p=>has(c.fs,p)?c.fs[p]:null,dir=p=>p.slice(0,p.lastIndexOf("/"))||"/",base=p=>p.slice(p.lastIndexOf("/")+1);
+const kids=p=>Object.keys(c.fs).filter(k=>k!=="/"&&dir(k)===p).sort();
+const can=(n,bit)=>(+n.m[n.o?2:0]&bit)>0;
+const fail=m=>{throw new Error(m)};
+const get=a=>{const n=node(norm(a));if(!n)fail(a+": No such file or directory");return n};
+const read=a=>{const n=get(a);if(n.d)fail(a+": Is a directory");if(!can(n,4))fail(a+": Permission denied");return n.t};
+const mine=p=>{if(!p.startsWith(H+"/"))fail(p+": Permission denied")};
+const write=(a,t,add)=>{const p=norm(a);mine(p);let n=node(p);if(n?.d)fail(a+": Is a directory");if(n&&!can(n,2))fail(a+": Permission denied");if(!node(dir(p))?.d)fail(a+": No such file or directory");if(!n)n=c.fs[p]={t:"",m:"644"};n.t=(add&&n.t?n.t+"\n":"")+t;if(n.t.length>20000)n.t=n.t.slice(0,20000)};
+const lines=t=>t?t.split("\n"):[];
+const M=[["flag","লুকানো ফাইল থেকে FLAG পড়ুন"],["ip","auth.log থেকে আক্রমণকারীর IP বের করে লিখুন: submit <IP>"],["perm","notes/pass.txt শুধু মালিকের জন্য করুন"],["port","lab.local স্ক্যান করে ওয়েবের বাড়তি খোলা port জমা দিন: submit <port>"]];
+const done=k=>c.ms[k]=1;
+const D={help:"কমান্ডের তালিকা",man:"কমান্ডের ব্যাখ্যা",pwd:"বর্তমান ফোল্ডার",ls:"ফাইল তালিকা (-l, -a)",cd:"ফোল্ডার বদলান",cat:"ফাইল পড়ুন",echo:"লেখা দেখান; > বা >> দিয়ে ফাইলে রাখুন",mkdir:"নতুন ফোল্ডার",touch:"খালি ফাইল",rm:"মুছুন (ফোল্ডারে -r)",cp:"ফাইল কপি",mv:"সরান বা নাম বদলান",chmod:"অনুমতি বদলান, যেমন chmod 600 file",grep:"লেখা খুঁজুন (-i -v -c)",wc:"লাইন গোনা (-l)",head:"প্রথম লাইন (-n 3)",tail:"শেষ লাইন (-n 3)",sort:"সাজান (-r)",uniq:"পাশাপাশি একই লাইন বাদ (-c)",find:"ভেতরের সব পথ",whoami:"ইউজারের নাম",id:"ইউজারের পরিচয়",date:"সময়",history:"আগের কমান্ড",ping:"ল্যাব হোস্ট সাড়া দেয় কিনা",nmap:"ল্যাব হোস্টের port",ss:"নিজের খোলা port",missions:"কাজের তালিকা",submit:"উত্তর জমা",clear:"পর্দা পরিষ্কার",reset:"ল্যাব নতুন করে শুরু"};
+const host=h=>{if(!["lab.local","10.0.0.5","localhost","127.0.0.1"].includes(h))fail((h||"host")+": শুধু lab.local বা localhost (এটা নকল নেটওয়ার্ক)")};
+function run(cmd,args,input){
+ const f=args.filter(a=>a.startsWith("-")&&a.length>1).join(""),a=args.filter(x=>!(x.startsWith("-")&&x.length>1));
+ const text=files=>files.length?files.map(read).join("\n"):input??fail(cmd+": ফাইলের নাম দিন");
+ const need=n=>{if(a.length<n)fail(cmd+": missing operand (man "+cmd+")")};
+ switch(cmd){
+ case"help":return Object.keys(D).join("  ");
+ case"man":need(1);return has(D,a[0])?a[0]+" — "+D[a[0]]:"No manual entry for "+a[0];
+ case"pwd":return cwd;
+ case"ls":{const t=a[0]||".",n=get(t),p=norm(t);return(n.d?kids(p):[p]).filter(k=>f.includes("a")||!n.d||base(k)[0]!==".").map(k=>{const x=c.fs[k],nm=base(k)+(x.d?"/":"");if(!f.includes("l"))return nm;const m=x.d?"755":x.m;return(x.d?"d":"-")+[...m].map(v=>(v&4?"r":"-")+(v&2?"w":"-")+(v&1?"x":"-")).join("")+" "+(x.o||!k.startsWith(H)?"root   ":"student")+" "+nm}).join(f.includes("l")?"\n":"  ")}
+ case"cd":{const t=a[0]||"~";if(!get(t).d)fail(t+": Not a directory");cwd=norm(t);return""}
+ case"cat":{const o=text(a);if(o.includes("FLAG{"))done("flag");return o}
+ case"echo":return args.join(" ");
+ case"mkdir":need(1);a.forEach(x=>{const p=norm(x);mine(p);if(node(p))fail(x+": File exists");if(!node(dir(p))?.d)fail(x+": No such file or directory");c.fs[p]={d:1,m:"755"}});return"";
+ case"touch":need(1);a.forEach(x=>{if(!node(norm(x)))write(x,"")});return"";
+ case"rm":need(1);a.forEach(x=>{const p=norm(x),n=get(x);mine(p);if(n.d&&!/r/i.test(f))fail(x+": Is a directory");if(cwd===p||cwd.startsWith(p+"/"))fail(x+": বর্তমান ফোল্ডার মোছা যাবে না");Object.keys(c.fs).filter(k=>k===p||k.startsWith(p+"/")).forEach(k=>delete c.fs[k])});return"";
+ case"cp":case"mv":{need(2);const s=norm(a[0]),t=read(a[0]);let d=norm(a[1]);if(node(d)?.d)d+="/"+base(s);if(s===d)fail(cmd+": একই ফাইল");if(cmd==="mv")mine(s);const m=c.fs[s].m;write(d,t);c.fs[d].m=m;if(cmd==="mv")delete c.fs[s];return""}
+ case"chmod":{need(2);if(!/^[0-7]{3}$/.test(a[0]))fail("chmod: তিন অঙ্কের mode দিন, যেমন 600");const p=norm(a[1]),n=get(a[1]);if(n.o||n.d||!p.startsWith(H+"/"))fail(a[1]+": Operation not permitted");n.m=a[0];if(p===H+"/notes/pass.txt"&&(a[0]==="600"||a[0]==="400"))done("perm");return""}
+ case"grep":{need(1);const i=f.includes("i"),k=x=>i?x.toLowerCase():x,r=lines(text(a.slice(1))).filter(l=>k(l).includes(k(a[0]))!==f.includes("v"));return f.includes("c")?String(r.length):r.join("\n")}
+ case"wc":{const t=text(a),l=lines(t).length;return f.includes("l")?String(l):l+" "+t.split(/\s+/).filter(Boolean).length+" "+t.length}
+ case"head":case"tail":{let n=10,r=a;if(f.startsWith("-n")){n=+(f.slice(2)||r[0]);if(!f.slice(2))r=r.slice(1)}else if(/^-\d+$/.test(f))n=+f.slice(1);if(!Number.isInteger(n)||n<0)fail(cmd+": invalid number");const l=lines(text(r));return(cmd==="head"?l.slice(0,n):n?l.slice(-n):[]).join("\n")}
+ case"sort":{const l=lines(text(a)).sort();return(f.includes("r")?l.reverse():l).join("\n")}
+ case"uniq":{const r=[];for(const l of lines(text(a))){const z=r.at(-1);z&&z[0]===l?z[1]++:r.push([l,1])}return r.map(([l,n])=>f.includes("c")?n+" "+l:l).join("\n")}
+ case"find":{const t=a[0]||".",p=norm(t);get(t);return Object.keys(c.fs).filter(k=>k===p||k.startsWith(p==="/"?"/":p+"/")).sort().join("\n")}
+ case"whoami":return"student";
+ case"id":return"uid=1000(student) gid=1000(student)";
+ case"date":return new Date().toString();
+ case"history":return c.hist.map((x,i)=>i+1+"  "+x).join("\n");
+ case"ping":host(a[0]);return"64 bytes from "+a[0]+": time=0.4 ms\n64 bytes from "+a[0]+": time=0.3 ms\n2 packets transmitted, 2 received (নকল)";
+ case"nmap":host(a[0]);return"PORT     STATE SERVICE\n22/tcp   open  ssh\n80/tcp   open  http\n8080/tcp open  http-proxy (পুরোনো admin প্যানেল)\n(নকল ফলাফল)";
+ case"ss":return"LISTEN 127.0.0.1:631\nLISTEN 0.0.0.0:22";
+ case"missions":return M.map(([k,t],i)=>(c.ms[k]?"✓ ":"○ ")+(i+1)+". "+t).join("\n");
+ case"submit":need(1);if(a[0]==="10.0.0.9"){done("ip");return"✓ সঠিক IP"}if(a[0]==="8080"){done("port");return"✓ সঠিক port"}return"✗ মিলল না, আবার দেখুন";
+ case"reset":c.fs=fresh();c.ms={};cwd=H;return"ল্যাব নতুন করে শুরু হলো";
+ default:fail(cmd+": command not found")}}
+function exec(line){
+ if(/[;&<]/.test(line.replace(/"[^"]*"|'[^']*'/g,"")))fail("; & < এই ল্যাবে সমর্থিত নয়। একবারে একটি কমান্ড বা | ব্যবহার করুন।");
+ const tok=[...line.matchAll(/"([^"]*)"|'([^']*)'|(>>|>|\|)|([^\s|>"']+)/g)].map(m=>m[3]?{op:m[3]}:m[1]??m[2]??m[4]);
+ const parts=[[]];tok.forEach(t=>t.op==="|"?parts.push([]):parts.at(-1).push(t));
+ let out=null;
+ for(const p of parts){let to=null,add=false;const i=p.findIndex(t=>t.op);if(i>=0){to=p[i+1];add=p[i].op===">>";if(typeof to!=="string"||p.length!==i+2)fail("syntax error near "+p[i].op);p.splice(i)}
+  if(!p.length)fail("syntax error");out=run(p[0],p.slice(1),out);if(to!==null){write(to,out,add);out=""}}
+ return out}
+show("টার্মিনাল",`<pre id="to" aria-live="polite">নিরাপদ নকল ল্যাব। help বা missions লিখুন।\n</pre><p id="pr"></p><input id="ti" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="কমান্ড"><div id="keys"></div>`);
+const ti=$("ti"),to=$("to"),prompt=()=>"student@hacklab:"+(cwd===H||cwd.startsWith(H+"/")?"~"+cwd.slice(H.length):cwd)+"$ ";
+const tell=()=>$("pr").textContent=prompt();tell();
+const enter=()=>{const v=ti.value.trim();ti.value="";const head=prompt()+v+"\n";if(v){c.hist.push(v);c.hist=c.hist.slice(-50)}pos=c.hist.length;
+ if(v==="clear")to.textContent="";else{let o="";try{if(v)o=exec(v)}catch(e){o=e.message}to.textContent+=head+(o?o+"\n":"")}save();tell();to.scrollTop=to.scrollHeight};
+const hist=d=>{pos=Math.max(0,Math.min(c.hist.length,pos+d));ti.value=c.hist[pos]||""};
+const tab=()=>{const m=ti.value.match(/[^\s|>]*$/)[0],start=ti.value.slice(0,ti.value.length-m.length);let found,pre="";
+ if(!start)found=Object.keys(D).filter(k=>k.startsWith(m));else{pre=m.slice(0,m.lastIndexOf("/")+1);const q=m.slice(pre.length);found=kids(norm(pre||".")).filter(k=>base(k).startsWith(q)&&(q[0]==="."||base(k)[0]!==".")).map(k=>base(k)+(c.fs[k].d?"/":""))}
+ if(found.length===1)ti.value=start+pre+found[0]+(found[0].endsWith("/")?"":" ");else if(found.length){to.textContent+=found.join("  ")+"\n";to.scrollTop=to.scrollHeight}};
+ti.onkeydown=e=>{const k={Enter:enter,Tab:tab,ArrowUp:()=>hist(-1),ArrowDown:()=>hist(1)}[e.key];if(k){e.preventDefault();k()}};
+[["Tab",tab],["↑",()=>hist(-1)],["↓",()=>hist(1)],["⏎",enter],["|"],["/"],["-"],["~"],[">"],["Ctrl+C",()=>ti.value=""]].forEach(([t,fn])=>{const b=item(t,()=>{fn?fn():ti.setRangeText(t,ti.selectionStart,ti.selectionEnd,"end");ti.focus()},$("keys"));b.className=""});
+}
+</script>
+</body></html>
